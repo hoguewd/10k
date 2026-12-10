@@ -565,15 +565,6 @@
   }
 
   /* ---------- Help, footer ---------- */
-  details.help{margin-top:30px;border-top:1px solid var(--divider);padding-top:14px}
-  details.help summary{cursor:pointer;font-family:var(--font-heading);font-weight:600;font-size:24px;line-height:1.2}
-  details.help p,details.help li{font-size:16px;color:var(--ink-dim);line-height:1.55}
-  details.help ol{padding-left:22px;margin:8px 0}
-  details.help h4{font-family:var(--font-heading);font-weight:700;font-size:20px;line-height:1.2;margin:22px 0 6px;color:var(--ink)}
-  details.help table{border-collapse:collapse;width:100%;margin:10px 0}
-  details.help th{font-family:var(--font-heading);font-weight:700;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink)}
-  details.help td{font-size:15.5px;padding:7px 8px 7px 0;border-bottom:1px solid var(--divider);vertical-align:top;color:var(--ink-dim)}
-  details.help td:first-child{font-family:var(--font-heading);font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap}
   .footnote{margin:36px 0 0;text-align:center;font-size:13.5px;font-weight:500;font-style:italic;line-height:1.6;color:var(--ink-faint)}
   .foot-actions{text-align:center;margin-top:12px}
 
@@ -697,7 +688,7 @@
     <div class="zoo-row" id="zoo" aria-live="polite"></div>
     <div class="zoo-status">
       <div class="zoo-streak" id="meter"></div>
-      <div class="zoo-rule">Check off 5 workouts in a row and a new animal joins. If a workout is still unchecked the next day, one animal leaves. Rest days don't count either way.</div>
+      <div class="zoo-rule">5 workouts in a row brings a new animal. A missed workout loses one.</div>
     </div>
     <div class="zoo-grave" id="grave"></div>
   </section>
@@ -705,46 +696,8 @@
   <nav class="tabs" id="tabs" role="tablist" aria-label="Weeks"></nav>
   <main id="week"></main>
 
-  <details class="help">
-    <summary>How the plan works</summary>
-    <p>Every run is in minutes. Most weeks have three runs (easy, harder, long), three flex days and one rest day. Weeks 2, 4 and 6 have two runs (harder and long), and the easy run's day becomes a fourth flex day. A flex day starts as Gym. Use the <i>I'm doing</i> menu to switch it to dancing, yoga, pilates or fighting, or pick Other and write in your own. To move a session, tap Swap on one day, then tap Swap here on the day you want to trade it with. Both days change places. Keep to these rules:</p>
-    <ol>
-      <li>No two runs on back-to-back days.</li>
-      <li>Fighting and dancing are never the day before the harder run or the long run. Gym, yoga and pilates can go anywhere.</li>
-      <li>In Week 12 and race week, keep your flex days easy: gym, yoga or pilates, with no sparring or contact.</li>
-    </ol>
-    <p>The tracker warns you if a layout breaks a rule. Race week is fixed to the calendar. Days that have passed are locked, but you can still tick off something you forgot to log.</p>
-    <table id="effort-levels">
-      <tr><th>Effort</th><th>What it feels like</th></tr>
-      <tr><td>Easy</td><td>You can talk in full sentences. Most of your running is here</td></tr>
-      <tr><td>Steady</td><td>A comfortable, even effort a notch above easy. You can talk in short sentences but would rather not chat. Hold the same effort the whole stretch</td></tr>
-      <tr><td>Comfortably hard</td><td>A few words at a time, not a conversation</td></tr>
-      <tr><td>10K effort</td><td>Hard but controlled, about what you could hold for the whole race. For you, about 12:00 per mile</td></tr>
-      <tr><td>Strides</td><td>Short, smooth bursts of speed, about 20 seconds each. Fast but relaxed, never a sprint. How to do them is just below</td></tr>
-    </table>
-    <h4>Your pace and the 10K</h4>
-    <p>The plan uses about 12:00 per mile (7:27 per km) as your pace. A 10K is 6.2 miles, so at that pace it takes about 74.6 minutes, or 1:14:34. Each 5K loop of the race takes about 37 minutes. Every run is in minutes, so here is what they cover at 12:00 per mile:</p>
-    <table>
-      <tr><th>Run</th><th>About</th></tr>
-      <tr><td>30 min</td><td>2.5 miles</td></tr>
-      <tr><td>45 min</td><td>3.75 miles. Your Week 1 long run</td></tr>
-      <tr><td>60 min</td><td>5 miles</td></tr>
-      <tr><td>75 min</td><td>6.25 miles, about the race distance and time</td></tr>
-      <tr><td>90 min</td><td>7.5 miles. Your longest run, about 1.2 times the race</td></tr>
-    </table>
-    <h4 id="strides-how">What are strides?</h4>
-    <p>Strides are short bursts of faster running at the end of an easy run. They loosen your legs and teach you to run fast with good form, so the harder runs and race pace feel less strange. They are not a workout. You should finish feeling better, not tired.</p>
-    <ol>
-      <li>Finish your easy running first, so you are warm. Pick a flat, dry stretch about the length of a football field.</li>
-      <li>Speed up gradually over the first 5 to 8 seconds, until you are running fast but relaxed. You should feel like you could do five more.</li>
-      <li>Hold that speed for a few seconds, then ease off. The whole thing takes about 20 seconds. Stay tall, take quick light steps and keep your shoulders and hands loose.</li>
-      <li>Walk or jog slowly for about a minute, until your breathing settles. Then do the next one.</li>
-    </ol>
-    <p>Your plan says how many: 4 in Week 1, 6 in Week 4 and 3 in the race-week shakeout. They add only about 4 to 8 minutes. Skip them on ice or snow, and stop if anything pulls or feels sharp.</p>
-    <p>Missed a run? Skip it. Never double up, and never run hard to catch up. Weeks 4 and 8 are cutback weeks, so don't skip them.</p>
-  </details>
 
-  <p class="footnote">Progress is saved in this browser on this device.</p>
+  <p class="footnote">Saved on this device.</p>
   <div class="foot-actions"><button class="btn-outline danger" id="resetBtn" type="button">Reset all progress</button></div>
 </div>
 
@@ -770,18 +723,18 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 // week: [n, phase, easyMin, harderText, harderMin, longText, longMin]
 const PLAN=[
- [1,'Base',30,'30 min easy, then 4 strides',30,'45 min easy',45],
- [2,'Base',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'50 min easy',50],
- [3,'Base',30,'10 min easy · 4 × 3 min comfortably hard (2 min easy between) · 10 min easy',38,'55 min easy',55],
- [4,'Base',30,'30 min easy, then 6 strides',30,'45 min easy (cutback)',45],
- [5,'Build',35,'12 min easy · 8 × 60 sec uphill, hard but controlled (jog down to recover) · 10 min easy',42,'60 min easy',60],
- [6,'Build',35,'10 min easy · 5 × 3 min comfortably hard (2 min easy between) · 10 min easy',43,'65 min: 50 easy, last 15 steady',65],
- [7,'Build',40,'10 min easy · 20 min comfortably hard, steady · 10 min easy',40,'70 min easy',70],
- [8,'Build',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'55 min easy (cutback)',55],
- [9,'Peak',40,'10 min easy · 5 × 4 min at 10K effort (2 min easy between) · 10 min easy',48,'80 min easy',80],
- [10,'Peak',40,'10 min easy · 6 × 2 min at 10K effort (2 min easy between) · 10 min easy',42,'85 min: 25 min easy · 2 × 12 min comfortably hard (4 min easy between) · 32 min easy',85],
- [11,'Peak',40,'10 min easy · 6 × 3 min at 10K effort (2 min easy between) · 10 min easy',48,'90 min: 75 easy, last 15 steady. Longest run',90],
- [12,'Taper',35,'10 min easy · 4 × 2 min at 10K effort (2 min easy between) · 8 min easy',32,'65 min easy',65]
+ [1,'Base',30,'30 min easy, then 4 strides',30,'Easy',45],
+ [2,'Base',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'Easy',50],
+ [3,'Base',30,'10 min easy · 4 × 3 min comfortably hard (2 min easy between) · 10 min easy',38,'Easy',55],
+ [4,'Base',30,'30 min easy, then 6 strides',30,'Easy',45],
+ [5,'Build',35,'12 min easy · 8 × 60 sec uphill, hard but controlled (jog down to recover) · 10 min easy',42,'Easy',60],
+ [6,'Build',35,'10 min easy · 5 × 3 min comfortably hard (2 min easy between) · 10 min easy',43,'50 easy, last 15 steady',65],
+ [7,'Build',40,'10 min easy · 20 min comfortably hard, steady · 10 min easy',40,'Easy',70],
+ [8,'Build',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'Easy',55],
+ [9,'Peak',40,'10 min easy · 5 × 4 min at 10K effort (2 min easy between) · 10 min easy',48,'Easy',80],
+ [10,'Peak',40,'10 min easy · 6 × 2 min at 10K effort (2 min easy between) · 10 min easy',42,'25 min easy · 2 × 12 min comfortably hard (4 min easy between) · 32 min easy',85],
+ [11,'Peak',40,'10 min easy · 6 × 3 min at 10K effort (2 min easy between) · 10 min easy',48,'75 easy, last 15 steady',90],
+ [12,'Taper',35,'10 min easy · 4 × 2 min at 10K effort (2 min easy between) · 8 min easy',32,'Easy',65]
 ];
 const DEFAULT_ORDER=['E','GA','R','H','GB','L','F'];
 // Weeks 1-7 alternate three runs and two. In a two-run week the easy run drops out and its day becomes another flex day (gym).
@@ -793,46 +746,51 @@ const FLEX_NAME={gym:'Gym',dancing:'Dancing',yoga:'Yoga',pilates:'Pilates',fight
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isRun=sid=>sid==='E'||sid==='H'||sid==='L'||sid==='S'||sid==='RACE';
 const run=(title,min,detail)=>({kind:'run',title,min,detail});
-const rest=()=>({kind:'rest',title:'Rest day',detail:'A full day off'});
-const opt=()=>({kind:'opt',title:'Optional day',detail:'Your choice: a full rest day, or an easy gym session with no leg work. Tick it off only if you do the gym. Skipping it costs you nothing'});
+const rest=()=>({kind:'rest',title:'Rest day',detail:''});
+const opt=()=>({kind:'opt',title:'Optional day',detail:'Rest, or easy gym with no leg work. Tick only if you go.'});
 // Every non-run, non-rest day is a flex day. `def` is what it starts as (gym), `easy` limits the choices, `gymNote` is shown when it is gym.
 const flexDay=(def,easy,gymNote)=>({kind:'flex',title:'Flex day',def,easy:!!easy,gymNote:gymNote||'',opts:easy?FLEX_EASY:FLEX_NORMAL});
 const flexChoice=(s,st,key)=>{ const c=(st.flex||{})[key]; return s.opts.includes(c)?c:(s.def||''); };
 const flexTitle=(s,st,key)=>{ const c=flexChoice(s,st,key); if(c==='other') return String((st.fnote||{})[key]||'').trim()||'Other'; return c?FLEX_NAME[c]:'Flex day'; };
 const flexDetail=(s,st,key)=>{ const c=flexChoice(s,st,key);
   if(c==='gym') return s.gymNote;
-  if(!c) return s.easy?'Gym, yoga or pilates, with no sparring or contact':'Gym, dancing, yoga, pilates or fighting, your pick';
-  return s.easy?'Keep it easy, with no sparring or contact':''; };
+  if(!c) return s.easy?'Gym, yoga or pilates. No sparring.':'Pick one';
+  return s.easy?'Keep it easy. No sparring.':''; };
 const titleOf=(d,st)=>d.s.kind==='flex'?flexTitle(d.s,st,d.key):d.s.title;
 
 function buildWeeks(){
   const W=[];
   W.push({id:'k',tab:'Kickoff',title:'Kickoff weekend',phase:'Kickoff',fixed:false,cut:false,start:'2027-01-01',order:null,def:['E','GA','R'],
-    S:{E:run('Easy run',30,'30 min easy'),GA:flexDay('gym',false),R:rest()}});
+    S:{E:run('Easy run',30,'Easy'),GA:flexDay('gym',false),R:rest()}});
   for(const [n,phase,eMin,hText,hMin,lText,lMin] of PLAN){
-    const taper=n===12?'Taper week: 2 sets instead of 3, nothing close to failure':'';   // shown when a flex day is gym
+    const taper=n===12?'2 sets, nothing close to failure':'';   // shown when a flex day is gym
     const two=TWO_RUN_WEEKS.includes(n);
     const S={H:run('Harder run',hMin,hText),
              L:run('Long run',lMin,lText),
              GA:flexDay('gym',n>=12,taper),
              GB:flexDay('gym',n>=12,taper),
              F:flexDay('gym',n>=12,taper),R:rest()};
-    if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,eMin+' min easy');
+    if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,'Easy');
     W.push({id:String(n),tab:'Wk '+n,title:'Week '+n,phase,fixed:false,two,cut:n===4||n===8,start:addDays('2027-01-04',7*(n-1)),order:null,
       def:two?TWO_RUN_ORDER:null,S});
   }
   W.push({id:'13',tab:'Wk 13',title:'Race week',phase:'Race',fixed:true,cut:false,start:'2027-03-29',order:['E','GL','R','O','S','RACE'],
-    S:{E:run('Easy run',20,'20 min easy'),
-       GL:flexDay('gym',true,'Keep it light. No leg work'),
+    S:{E:run('Easy run',20,'Easy'),
+       GL:flexDay('gym',true,'Easy. No leg work'),
        R:rest(),
        O:opt(),
-       S:run('Shakeout',15,'15 min easy with 3 strides. Find the QR code in your Dashboard, check your corral pace and pack for the ferry'),
-       RACE:{kind:'race',title:'Race day',detail:'Spring Fling 10K on Governors Island. Ferry at 7:00 or 7:30 AM, start at 9:00 AM. At about 12:00 per mile you should finish in roughly 1 hr 15 min. Tick this off when you cross the line'}}});
+       S:run('Shakeout',15,'15 min easy, 3 strides. Find your QR code, check your corral, pack for the ferry.'),
+       RACE:{kind:'race',title:'Race day',detail:'Ferry 7:00 or 7:30 AM. Start 9:00 AM. About 1:15 at 12:00 per mile.'}}});
   return W;
 }
 const WEEKS=buildWeeks();
-const STEADY_NOTE='<p class="day-note"><b>What does steady mean?</b> A comfortable, even effort, a notch above easy. Your breathing is deeper but controlled, and you can say a short sentence but would rather not chat. Settle into it and hold the same effort to the end instead of speeding up. <a href="#effort-levels" class="help-link">All effort levels</a></p>';
-const STRIDE_NOTE='<p class="day-note"><b>What is a stride?</b> A 20-second burst of speed. Ease up to fast but relaxed, never an all-out sprint, then slow down. Walk or jog for about a minute before the next one. <a href="#strides-how" class="help-link stride-link">How to do them</a></p>';
+const note=(t,x)=>`<p class="day-note"><b>${t}:</b> ${x}</p>`;
+// Each term is defined once, in one line, where it first appears in the plan.
+const NOTES=[
+  {re:/\bstrides?\b/i,       html:note('Stride','a 20-second burst, fast but relaxed, not a sprint. Jog a minute between.')},
+  {re:/comfortably hard/i,    html:note('Comfortably hard','a few words at a time, not a chat.')},
+  {re:/\bsteady\b/i,         html:note('Steady','even effort, a notch above easy. Hold it to the end.')},
+  {re:/10K effort/i,         html:note('10K effort','hard but controlled, about 12:00 per mile.')}];
 
 function orderOf(wk,st){
   if(wk.fixed) return wk.order;
@@ -858,7 +816,7 @@ function warnings(days,st){
     }
     const nextHard=b.sid==='H'?'harder run':(b.sid==='L'?'long run':null);
     if(nextHard){
-      if(a.s.kind==='flex'){ const f=flexChoice(a.s,st,a.key); if(f==='fighting'||f==='dancing') add(a,FLEX_NAME[f]+' the day before your '+nextHard+'. Pick gym, yoga or pilates, or move this day'); }
+      if(a.s.kind==='flex'){ const f=flexChoice(a.s,st,a.key); if(f==='fighting'||f==='dancing') add(a,FLEX_NAME[f]+' the day before your '+nextHard+'. Switch it or move it.'); }
     }
   }
   return w;
@@ -1009,7 +967,7 @@ function warnStorage(on){
   if(!on){ if(d) d.remove(); return; }
   if(d) return;
   d=document.createElement('div'); d.id='savewarn'; d.setAttribute('role','alert');
-  d.innerHTML='<b>Your progress is not being saved.</b> This browser is blocking storage (private mode or an in-app browser can do that). Open this page in Safari or Chrome in a normal window and your ticks will stay.';
+  d.innerHTML='<b>Progress is not being saved.</b> Open this page in Safari or Chrome, not private mode.';
   const w=document.querySelector('.wrap'); w.insertBefore(d,w.firstChild);
 }
 const loadRaw=()=>{try{return localStorage.getItem(KEY);}catch(e){return mem[KEY]||null;}};
@@ -1092,7 +1050,7 @@ function addCard(a,born){
 }
 function updateEmpty(){
   let e=zooEl.querySelector('.empty');
-  if(cards.size===0){ if(!e){e=document.createElement('div');e.className='empty zoo-empty';e.textContent='Nobody is home right now. Check off 5 workouts in a row to bring a friend back.';zooEl.appendChild(e);} }
+  if(cards.size===0){ if(!e){e=document.createElement('div');e.className='empty zoo-empty';e.textContent='Nobody home. 5 workouts in a row brings one back.';zooEl.appendChild(e);} }
   else if(e) e.remove();
   $('section.zoo').classList.toggle('dense',cards.size>6);
 }
@@ -1130,7 +1088,7 @@ function queueKill(id){
   killQueue=killQueue.then(async()=>{
     await killAnimation(el); cards.delete(id); updateEmpty();
     const why=(lastSim&&lastSim.dead.find(a=>a.id===id)); 
-    toast(`${animalName(+el.dataset.n)} left home. ${why?dowOf(why.date)+"'s workout":'A workout'} wasn't checked off. Check off the next one to start earning friends back.`);
+    toast(`${animalName(+el.dataset.n)} left. ${why?dowOf(why.date)+"'s workout":'A workout'} wasn't checked off.`);
     if(lastSim) syncZoo(lastSim);
   });
 }
@@ -1250,7 +1208,7 @@ async function runDemo(){
     const el=cards.get(id);
     el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); await sleep(reduce?100:650);
     await killAnimation(el); cards.delete(id); updateEmpty();
-    toast(`That was just a demo. Nobody was harmed, and ${RUNNER}'s home is back to normal.`);
+    toast(`Just a demo. ${RUNNER}'s home is back to normal.`);
     if(lastSim) syncZoo(lastSim);
   } finally { demoRunning=false; demoBtn.disabled=false; demoBtn.textContent=DEMO_LABEL; }
 }
@@ -1272,8 +1230,7 @@ const ARROW_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 let swapFrom=null; // slot index (within the week) of the day being swapped
 function renderWeek(days,warn){
   const wk=WEEKS.find(w=>w.id===tab); const ds=days.filter(d=>d.wk===wk);
-  const fs=days.find(x=>x.s.kind==='run'&&/stride/i.test(x.s.detail)), firstStride=fs&&fs.key;
-  const fy=days.find(x=>x.s.kind==='run'&&/\bsteady\b/i.test(x.s.detail)), firstSteady=fy&&fy.key;
+  const firstKey=NOTES.map(n=>{const f=days.find(x=>x.s.kind==='run'&&n.re.test(x.s.detail));return f&&f.key;});
   const last=addDays(wk.start,ds.length-1);
   if(wk.fixed||swapFrom===null||swapFrom>=ds.length) swapFrom=null;
   const swapping=swapFrom!==null;
@@ -1290,7 +1247,7 @@ function renderWeek(days,warn){
     }
     const ws=(warn[d.date]||[]).map(t=>`<div class="warn">Heads up: ${t}</div>`).join('');
     const pattern=(s.kind==='run'&&s.detail.includes(' · '))?' pattern-detail':'';
-    const noteHTML=(d.key===firstStride?STRIDE_NOTE:'')+(d.key===firstSteady?STEADY_NOTE:'');   // each term is defined once, where it first appears in the plan
+    const noteHTML=NOTES.map((n,i)=>d.key===firstKey[i]?n.html:'').join('');
     const act=checkable
       ?`<label class="check-btn"><input class="chk" type="checkbox" data-key="${d.key}" data-on="${dowOf(d.date)} ${pretty(d.date)}" aria-label="${title} on ${dowOf(d.date)} ${pretty(d.date)}"${done?' checked':''}></label>`
       :`<span class="rest-note">rest</span>`;
@@ -1309,13 +1266,13 @@ function renderWeek(days,warn){
     </li>`;
   }).join('');
   const mins=weekMinutes(wk);
-  const hint=wk.id==='k'?'Fri Jan 1 to Sun Jan 3, then Week 1 starts Monday. To move a day, tap Swap, then tap Swap here on the day to trade it with. Past days are locked.'
-    :wk.id==='13'?'Race week is fixed to the calendar. The race is on Saturday, so Friday is the shakeout.'
-    :'To move a day, tap Swap, then tap Swap here on the day to trade it with. Past days are locked.';
+  const hint=wk.id==='k'?'Tap Swap, then pick a day to trade with.'
+    :wk.id==='13'?'Dates are fixed. Shakeout Friday, race Saturday.'
+    :'Tap Swap, then pick a day to trade with.';
   const hintHTML=swapping
-    ?`<p class="swap-hint live" role="status">Swapping <b>${srcTitle}</b> from ${dowOf(ds[swapFrom].date)}. Tap <b>Swap here</b> on the day you want to trade it with, or tap Cancel.</p>`
+    ?`<p class="swap-hint live" role="status">Swapping <b>${srcTitle}</b>. Tap <b>Swap here</b> on another day, or Cancel.</p>`
     :`<p class="swap-hint">${hint}</p>`;
-  $('#week').innerHTML=`<div class="section-head"><h2>${wk.title}</h2><div class="week-phase">${wk.phase}${wk.cut?' &middot; Cutback':''}</div></div><p class="week-range">${pretty(wk.start)} &ndash; ${pretty(last)} &middot; ${mins} min of running (about ${miles(mins)} mi)${wk.two?' &middot; <span style="white-space:nowrap">2 runs this week</span>':''}</p>${hintHTML}<ul class="day-list">${rows}</ul>${weekNav(wk)}`;
+  $('#week').innerHTML=`<div class="section-head"><h2>${wk.title}</h2><div class="week-phase">${wk.phase}${wk.cut?' &middot; Cutback':''}</div></div><p class="week-range">${pretty(wk.start)} &ndash; ${pretty(last)} &middot; ${mins} min running (${miles(mins)} mi)${wk.two?' &middot; <span style="white-space:nowrap">2 runs</span>':''}</p>${hintHTML}<ul class="day-list">${rows}</ul>${weekNav(wk)}`;
 }
 function weekNav(wk){
   const i=WEEKS.indexOf(wk), pv=WEEKS[i-1], nx=WEEKS[i+1];
@@ -1331,7 +1288,7 @@ function renderTop(sim){
   $('#barfill').style.width=Math.round(sim.done/sim.total*100)+'%';
   const r=sim.run%5;
   let m=`<span class="pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="pip${i<r?' on':''}"></i>`).join('')}</span><span>${sim.run?sim.run+' in a row':'No streak yet'} &middot; ${5-r} more for a new animal</span>`;
-  if(sim.todayOpen&&sim.alive.length) m+=`<span class="warnline">Today's workout isn't checked off yet. Check it off before midnight to keep everyone safe.</span>`;
+  if(sim.todayOpen&&sim.alive.length) m+=`<span class="warnline">Check off today's workout before midnight.</span>`;
   $('#meter').innerHTML=m;
   const g=$('#grave');
   if(sim.dead.length){g.classList.add('has');g.innerHTML='<span>In loving memory:</span>'+sim.dead.map(a=>`<span class="st">${TOMB}${animalName(a.n)}</span>`).join('');}
@@ -1378,15 +1335,6 @@ function goTab(id,dir){
 $('#week').addEventListener('click',e=>{
   const wn=e.target.closest('.wn-btn');
   if(wn){ goTab(wn.dataset.go, wn.classList.contains('next')?'next':'prev'); return; }
-  const sl=e.target.closest('.help-link');
-  if(sl){
-    e.preventDefault();
-    const help=document.querySelector('details.help'); help.open=true;
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tgt=document.getElementById(sl.getAttribute('href').slice(1));
-    if(tgt) tgt.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-    return;
-  }
   const b=e.target.closest('.swap-btn'); if(!b||b.disabled) return;
   const wk=WEEKS.find(w=>w.id===tab); const i=+b.dataset.i;
   if(swapFrom===null){ swapFrom=i; render(); return; }          // step 1: pick the day to move
@@ -1395,7 +1343,7 @@ $('#week').addEventListener('click',e=>{
   const nm=sid=>titleOf({s:wk.S[sid],key:wk.id+':'+sid},st);
   const a1=nm(o[j]), d1=dowOf(addDays(wk.start,j)), a2=nm(o[i]), d2=dowOf(addDays(wk.start,i));
   [o[i],o[j]]=[o[j],o[i]]; st.layout[wk.id]=o; swapFrom=null; save(); render();
-  toast(`Swapped: ${a1} is now on ${d2}, ${a2} is now on ${d1}.`);
+  toast(`Swapped ${a1} and ${a2}.`);
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&swapFrom!==null){ swapFrom=null; render(); }
