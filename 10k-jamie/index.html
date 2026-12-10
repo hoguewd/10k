@@ -81,6 +81,11 @@
     border-bottom:1px solid var(--divider);
     padding-bottom:18px;
   }
+  #savewarn{
+    margin:0 0 14px; padding:10px 14px; border-radius:12px;
+    background:#FBEFD5; border:1.5px solid #B68235; color:var(--ink);
+    font-size:14px; line-height:1.4;
+  }
   .subtitle{
     margin:0;
     font-size:16px;
@@ -997,8 +1002,21 @@ const LAST_WORDS=["Tell them I tried...","Keep running without me!","I'll be bac
 /* ---------- state ---------- */
 const KEY='gi10k-tracker-v1';
 const mem={};
+let storageOK=true;
+// Some browsers (private mode, in-app browsers) refuse to store anything. Say so instead of quietly losing ticks.
+function warnStorage(on){
+  let d=document.getElementById('savewarn');
+  if(!on){ if(d) d.remove(); return; }
+  if(d) return;
+  d=document.createElement('div'); d.id='savewarn'; d.setAttribute('role','alert');
+  d.innerHTML='<b>Your progress is not being saved.</b> This browser is blocking storage (private mode or an in-app browser can do that). Open this page in Safari or Chrome in a normal window and your ticks will stay.';
+  const w=document.querySelector('.wrap'); w.insertBefore(d,w.firstChild);
+}
 const loadRaw=()=>{try{return localStorage.getItem(KEY);}catch(e){return mem[KEY]||null;}};
-const saveRaw=v=>{try{localStorage.setItem(KEY,v);}catch(e){mem[KEY]=v;}};
+const saveRaw=v=>{
+  try{ localStorage.setItem(KEY,v); if(localStorage.getItem(KEY)!==v) throw new Error('not stored'); if(!storageOK){storageOK=true;warnStorage(false);} }
+  catch(e){ mem[KEY]=v; storageOK=false; warnStorage(true); }
+};
 function loadState(){
   let s={};
   try{s=JSON.parse(loadRaw()||'{}')||{};}catch(e){s={};}
@@ -1007,6 +1025,10 @@ function loadState(){
 }
 let st=loadState();
 const save=()=>saveRaw(JSON.stringify(st));
+(function probeStorage(){   // check once on load, so the warning shows before anyone ticks a box
+  try{ const k=KEY+'-probe'; localStorage.setItem(k,'1'); const ok=localStorage.getItem(k)==='1'; localStorage.removeItem(k); if(!ok) throw new Error('not stored'); }
+  catch(e){ storageOK=false; warnStorage(true); }
+})();
 
 const $=s=>document.querySelector(s);
 const rnd=n=>Math.floor(Math.random()*n);
