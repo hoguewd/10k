@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F2F2">
+<title>Yazmi's Governor's Island 10K Training Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#F3F2F2;
+    --surface:#EAE9E9;
+    --ink:#201F1D;
+    --ink-dim:#605D5D;
+    --ink-faint:#7D7979;
+    --ink-faint2:#9B9797;
+    --neutral-300:#D7D3D3;
+    --neutral-800:#444141;
+    --divider:rgba(32,31,29,0.16);
+    --accent:#B68235;
+    --accent-100:#FFF3E4;
+    --accent-200:#FFE3BF;
+    --accent-300:#FACB8D;
+    --accent-400:#E1AD66;
+    --accent-600:#A06F24;
+    --accent-700:#7D5411;
+    --accent-800:#5A3B0A;
+    --warn-bg:#FFF1D6;
+    --warn-ink:#7A4B00;
+    --bad:#9E3A2B;
+    --radius-sm:2px;
+    --radius-md:4px;
+    --radius-lg:7px;
+    --font-heading:'Cormorant Garamond', serif;
+    --font-body:'Lora', serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:18px;
+    font-weight:500;
+    line-height:1.6;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font-family:inherit;color:inherit;}
+  .wrap{
+    max-width:490px;
+    margin:0 auto;
+    padding:30px 20px 64px;
+  }
+
+  /* ---------- Header ---------- */
+  .kicker{
+    margin:0 0 10px;
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-700);
+    font-variant-numeric:lining-nums;
+  }
+  h1{
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:clamp(33px,8vw,41px);
+    line-height:1.08;
+    letter-spacing:-0.015em;
+    margin:0 0 10px;
+    font-variant-numeric:lining-nums;
+  }
+  header{
+    border-bottom:1px solid var(--divider);
+    padding-bottom:18px;
+  }
+  .subtitle{
+    margin:0;
+    font-size:16px;
+    font-weight:500;
+    font-style:italic;
+    line-height:1.5;
+    color:var(--ink-dim);
+  }
+
+  /* ---------- Stat strip ---------- */
+  .stat-strip{
+    display:flex;
+    align-items:stretch;
+    border-bottom:1px solid var(--divider);
+  }
+  .stat-count{
+    flex:0 0 auto;
+    padding:18px 18px 18px 0;
+    border-right:1px solid var(--divider);
+    min-width:110px;
+  }
+  .countdown-num{
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:55px;
+    line-height:1;
+    letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;
+    color:var(--accent-700);
+  }
+  .countdown-label{
+    margin-top:5px;
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  .stat-progress{
+    flex:1;
+    padding:18px 0 18px 18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .progress-label{
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  .progress-count{
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:26px;
+    line-height:1.1;
+    margin-top:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .progress-count span{
+    font-size:15.5px;
+    font-weight:500;
+    color:var(--ink-faint);
+    font-style:italic;
+    margin-left:8px;
+  }
+  .progress-track{
+    margin-top:10px;
+    height:2px;
+    background:var(--neutral-300);
+  }
+  .progress-fill{
+    height:2px;
+    width:0;
+    background:var(--accent);
+    transition:width 0.4s ease;
+  }
+
+  /* ---------- Section head + buttons ---------- */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    padding:18px 0 8px;
+  }
+  .section-head h2{
+    margin:0;
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:29.5px;
+    line-height:1.15;
+  }
+  .btn-outline{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-heading);
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+    background:transparent;
+    border:1px solid var(--divider);
+    border-radius:var(--radius-md);
+    padding:8px 12px;
+    cursor:pointer;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .btn-outline:hover{background:color-mix(in srgb, var(--ink) 6%, transparent);}
+  .btn-outline.danger{color:var(--bad);}
+  .btn-solid{
+    font-family:var(--font-heading);
+    font-size:14px;
+    font-weight:700;
+    color:var(--bg);
+    background:var(--ink);
+    border:1px solid var(--ink);
+    border-radius:var(--radius-md);
+    padding:8px 14px;
+    cursor:pointer;
+  }
+  .btn-solid:hover{background:var(--neutral-800);}
+
+  /* ---------- Zoo ---------- */
+  .zoo{
+    padding:0 0 16px;
+    border-bottom:1px solid var(--divider);
+  }
+  .zoo-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-start;
+    gap:14px 10px;
+    padding-top:6px;
+  }
+  .zoo-empty{
+    width:100%;
+    text-align:center;
+    margin:6px 0;
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:20px;
+    color:var(--ink-dim);
+  }
+  .pet{
+    position:relative;
+    width:calc((100% - 20px)/3);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    transition:opacity .3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pet:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--radius-md);}
+  .bubble{
+    position:relative;
+    width:100%;
+    min-height:86px;
+    background:var(--accent-100);
+    border:1px solid var(--accent-300);
+    border-radius:var(--radius-md);
+    padding:7px 9px;
+    font-family:var(--font-heading);
+    font-style:italic;
+    font-weight:600;
+    font-size:16.5px;
+    line-height:1.2;
+    color:var(--ink);
+    display:grid;
+    place-items:center;
+    text-align:center;
+    user-select:none;
+  }
+  .bubble::after{
+    content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;
+    background:var(--accent-100);
+    border-right:1px solid var(--accent-300);border-bottom:1px solid var(--accent-300);
+    transform:translateX(-50%) rotate(45deg);
+  }
+  .bubble span{transition:opacity .2s}
+  .bubble.swap span{opacity:0}
+  .stage{--sw:108px;position:relative;width:var(--sw);height:calc(var(--sw)*1.056)}
+  .art,.ghost,.tomb,.puff,.stars{position:absolute;left:0;top:0;width:100%;height:100%}
+  .art svg,.ghost svg{width:100%;height:100%;display:block;overflow:visible}
+  .art{animation:dance0 3.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 100%}
+  .pet.dn1 .art{animation-name:dance1;animation-duration:3s}
+  .pet.dn2 .art{animation-name:dance2;animation-duration:3.8s}
+  .nm{
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    border-top:1px solid var(--divider);
+    padding-top:4px;
+    min-width:60%;
+    text-align:center;
+  }
+  .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d,0s)}
+  .xeyes,.mko{display:none}
+  .ko .xeyes,.ko .mko{display:block}
+  .ko .eyes,.ko .mouth{display:none}
+  .pet.cheer .art{animation:jump .6s ease-out}
+  .pet.born .art{animation:pop .75s cubic-bezier(.2,1.6,.4,1)}
+  .runner{position:fixed;z-index:70;pointer-events:none;will-change:transform,filter;transform-origin:50% 50%}
+  .runner svg{width:100%;height:100%;display:block;overflow:visible}
+  .spark{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:spark .9s ease-out forwards}
+
+  /* lots of animals: compact like the original site, quote pops up on tap */
+  .zoo.dense .pet{width:62px;gap:4px}
+  .zoo.dense .stage{--sw:56px}
+  .zoo.dense .nm{font-size:10px;letter-spacing:0.05em;min-width:0;width:100%}
+  .zoo.dense .bubble{
+    display:none;position:absolute;bottom:calc(100% + 2px);left:50%;
+    transform:translateX(calc(-50% + var(--shift,0px)));
+    width:180px;min-height:0;z-index:6;
+    box-shadow:0 6px 18px rgba(32,31,29,.14);
+  }
+  .zoo.dense .pet.talk .bubble{display:grid}
+  .zoo.dense .bubble::after{left:calc(50% - var(--shift,0px))}
+
+  .zoo-status{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .zoo-streak{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--font-heading);font-weight:700;font-size:16px;line-height:1.35;color:var(--accent-700)}
+  .pips{display:inline-flex;gap:4px}
+  .pip{display:block;width:26px;height:3px;background:var(--neutral-300)}
+  .pip.on{background:var(--accent)}
+  .warnline{font-family:var(--font-body);font-size:13.5px;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border-radius:var(--radius-md);padding:5px 10px}
+  .zoo-rule{font-size:13.5px;font-style:italic;color:var(--ink-faint);line-height:1.45}
+  .zoo-grave{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-dim)}
+  .zoo-grave.has{display:flex}
+  .zoo-grave .st{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-family:var(--font-heading);font-weight:700;font-size:15px}
+  .zoo-grave svg{width:18px;height:22px}
+
+  /* ---------- kill animation ---------- */
+  .pet .ghost,.pet .tomb,.pet .puff,.pet .stars{display:none;pointer-events:none}
+  .pet.dying::before{content:"";position:absolute;inset:-8px -6px;border-radius:8px;background:radial-gradient(circle,rgba(158,58,43,.38),rgba(158,58,43,0) 70%);animation:flash .35s 3;pointer-events:none}
+  .pet.dying .art{animation:shake .12s linear 5}
+  .pet.dying .stars{display:block;animation:spin 1s linear infinite}
+  .stars span{position:absolute;font-size:calc(var(--sw)*.167);color:var(--accent-400);line-height:1}
+  .stars span:nth-child(1){left:46%;top:-2%}
+  .stars span:nth-child(2){left:6%;top:19%}
+  .stars span:nth-child(3){right:6%;top:19%}
+  .pet.flop .art{animation:flop .55s ease-in forwards}
+  .pet.flop .stars{display:none}
+  .pet.ghosting .art{opacity:0;transition:opacity .25s}
+  .pet.ghosting .bubble{opacity:.2;transition:opacity .5s}
+  .pet.ghosting .puff{display:block}
+  .puff{background:radial-gradient(circle,#fff 0 30%,rgba(215,211,211,.9) 31% 60%,rgba(215,211,211,0) 62%);border-radius:50%;opacity:0;transform:scale(.3);top:30%;height:70%;animation:puff .9s ease-out}
+  .pet.ghosting .ghost{display:block;animation:rise 2.6s ease-in forwards}
+  .ghost svg{filter:grayscale(1) brightness(1.55);opacity:.8}
+  .ghost::before{content:"";position:absolute;left:28%;top:-10%;width:44%;height:11%;border:calc(var(--sw)*.037) solid var(--accent-400);border-radius:50%;box-shadow:0 0 8px var(--accent-200)}
+  .pet.tomb-up .tomb{display:block;animation:tombpop .55s cubic-bezier(.2,1.5,.4,1) forwards}
+  .tomb svg{position:absolute;width:57%;height:63%;left:21%;top:35%}
+  .pet.leaving{animation:leave .5s ease-in forwards}
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    display:flex;
+    overflow-x:auto;
+    border-bottom:1px solid var(--divider);
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    min-width:66px;
+    padding:11px 9px 9px;
+    background:transparent;
+    border:0;
+    cursor:pointer;
+    text-align:center;
+    font-family:var(--font-heading);
+    color:var(--ink-dim);
+  }
+  .tab .t1{display:block;font-weight:700;font-size:13.5px;letter-spacing:0.1em;text-transform:uppercase;line-height:1.2}
+  .tab .t2{display:block;margin-top:1px;font-size:13px;font-weight:500;font-style:italic;color:var(--ink-faint);line-height:1.2;font-variant-numeric:tabular-nums}
+  .tab .tbar{display:block;height:2px;margin-top:8px;background:var(--neutral-300)}
+  .tab .tbar i{display:block;height:2px;background:var(--accent)}
+  .tab.now .t2{color:var(--accent-700);font-weight:700}
+  .tab:hover{background:color-mix(in srgb, var(--ink) 4%, transparent)}
+  .tab[aria-selected=true]{background:var(--accent-100);box-shadow:inset 0 0 0 1px var(--accent-300);color:var(--ink)}
+  .tab[aria-selected=true] .t1{color:var(--accent-700)}
+
+  /* ---------- Week ---------- */
+  .week-phase{
+    font-family:var(--font-heading);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--accent-700);
+  }
+  .week-range{
+    margin:0 0 4px;
+    font-size:14px;
+    font-weight:500;
+    font-style:italic;
+    color:var(--ink-dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .swap-hint{
+    margin:0 0 10px;
+    font-size:14px;
+    font-weight:500;
+    font-style:italic;
+    color:var(--ink-faint);
+    line-height:1.45;
+  }
+  .day-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .day-row{
+    display:flex;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid var(--divider);
+    align-items:flex-start;
+  }
+  .day-row.today{
+    background:var(--accent-100);
+    box-shadow:0 0 0 1px var(--accent-300);
+  }
+  .day-row.R{opacity:0.6}
+  .day-date{flex:0 0 38px;padding-top:2px;text-align:left}
+  .day-date .dow{
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .day-date .dnum{
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:23px;
+    line-height:1.1;
+    font-variant-numeric:tabular-nums;
+    color:var(--neutral-800);
+  }
+  .day-date .dmon{
+    font-family:var(--font-heading);
+    font-style:italic;
+    font-weight:500;
+    font-size:12.5px;
+    color:var(--ink-faint2);
+    line-height:1.1;
+  }
+  .day-main{flex:1;min-width:0}
+  .day-kicker{
+    font-family:var(--font-heading);
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-700);
+  }
+  .day-title{
+    margin:2px 0 0;
+    font-family:var(--font-heading);
+    font-weight:600;
+    font-size:22px;
+    line-height:1.25;
+  }
+  .day-title .dur{
+    white-space:nowrap;
+    margin-left:8px;
+    font-size:16.5px;
+    font-weight:500;
+    font-style:italic;
+    font-variant-numeric:tabular-nums;
+    color:var(--accent-700);
+  }
+  .day-row.done .day-title{color:var(--ink-dim)}
+  .tag{
+    margin-left:10px;
+    font-family:var(--font-heading);
+    font-style:normal;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    vertical-align:2px;
+  }
+  .tag.today{color:var(--accent-700)}
+  .tag.missed{color:var(--bad)}
+  .day-detail{
+    margin:4px 0 0;
+    font-size:16px;
+    font-weight:500;
+    line-height:1.5;
+    color:var(--ink-dim);
+  }
+  .day-detail.pattern-detail{
+    margin:8px 0 0;
+    font-size:16px;
+    font-weight:600;
+    padding:9px 12px;
+    background:var(--accent-100);
+    border:1px solid var(--accent-200);
+    border-radius:var(--radius-md);
+    color:var(--ink);
+  }
+  .day-row.today .day-detail.pattern-detail{background:var(--bg)}
+  .day-note{margin:8px 0 0;padding:2px 0 2px 12px;border-left:2px solid var(--accent-200);font-size:15px;line-height:1.5;color:var(--ink-dim)}
+  .day-note b{font-family:var(--font-heading);font-weight:700;color:var(--ink)}
+  .day-note a{color:var(--accent-700);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .flexsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:15px;font-style:italic;color:var(--ink-dim)}
+  select{
+    font-family:var(--font-body);
+    font-size:15px;
+    font-weight:500;
+    padding:5px 8px;
+    color:var(--ink);
+    background:transparent;
+    border:1px solid var(--divider);
+    border-radius:var(--radius-md);
+  }
+  select:focus{outline:none;border-color:var(--accent)}
+  .flexsel-other{flex:1 1 170px;min-width:0;font-family:var(--font-body);font-size:15px;font-weight:500;padding:5px 8px;color:var(--ink);background:transparent;border:1px solid var(--divider);border-radius:var(--radius-md)}
+  .flexsel-other:focus{outline:none;border-color:var(--accent)}
+  .flexsel-other::placeholder{color:var(--ink-faint);font-style:italic;font-weight:400}
+  .warn{
+    margin-top:8px;
+    padding:8px 12px;
+    border-radius:var(--radius-md);
+    background:var(--warn-bg);
+    color:var(--warn-ink);
+    font-size:13.5px;
+    font-weight:600;
+    line-height:1.45;
+  }
+  .day-actions{flex:0 0 auto;display:flex;align-items:center;gap:0}
+  .swap-btn{
+    flex:0 0 auto;width:52px;height:44px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:transparent;border:1px solid transparent;border-radius:var(--radius-md);padding:0;cursor:pointer;
+    color:var(--ink-faint2);
+  }
+  .swap-btn svg{width:15px;height:15px}
+  .swap-btn .swap-label{font-family:var(--font-heading);font-weight:700;font-size:11px;letter-spacing:0.06em;line-height:1;white-space:nowrap}
+  .swap-btn:hover:not(:disabled){color:var(--accent-700)}
+  .swap-btn:disabled{opacity:.3;cursor:default}
+  .swap-btn.active{color:var(--accent-700)}
+  .swap-btn.target{color:var(--accent-700);background:var(--accent-100);border-color:var(--accent-300)}
+  .swap-btn.target:hover{background:var(--accent-200)}
+  .day-row.source{background:var(--accent-100);box-shadow:0 0 0 1px var(--accent-300)}
+  .day-row.target{outline:1px dashed var(--accent-400);outline-offset:-1px}
+  .swap-hint b{font-weight:700;font-style:normal;color:var(--accent-700)}
+  .swap-hint.live{color:var(--ink);background:var(--accent-100);border:1px solid var(--accent-200);border-radius:var(--radius-md);padding:8px 12px}
+  .check-btn{
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;
+  }
+  .chk{
+    appearance:none;-webkit-appearance:none;margin:0;
+    width:26px;height:26px;display:grid;place-content:center;cursor:pointer;
+    border:1px solid var(--neutral-300);border-radius:var(--radius-sm);background:transparent;
+  }
+  .chk:checked{border-color:var(--accent);background:var(--accent-100)}
+  .chk:checked::after{
+    content:"";width:6px;height:12px;border:solid var(--accent);border-width:0 2px 2px 0;
+    transform:rotate(45deg) translate(-1px,-1px);
+  }
+  .rest-note{
+    width:44px;text-align:center;font-style:italic;font-size:14px;color:var(--ink-faint2);
+  }
+  a:focus-visible,button:focus-visible,.chk:focus-visible,select:focus-visible,.tab:focus-visible,input:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  /* ---------- Help, footer ---------- */
+  details.help{margin-top:30px;border-top:1px solid var(--divider);padding-top:14px}
+  details.help summary{cursor:pointer;font-family:var(--font-heading);font-weight:600;font-size:24px;line-height:1.2}
+  details.help p,details.help li{font-size:16px;color:var(--ink-dim);line-height:1.55}
+  details.help ol{padding-left:22px;margin:8px 0}
+  details.help h4{font-family:var(--font-heading);font-weight:700;font-size:20px;line-height:1.2;margin:22px 0 6px;color:var(--ink)}
+  details.help table{border-collapse:collapse;width:100%;margin:10px 0}
+  details.help th{font-family:var(--font-heading);font-weight:700;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink)}
+  details.help td{font-size:15.5px;padding:7px 8px 7px 0;border-bottom:1px solid var(--divider);vertical-align:top;color:var(--ink-dim)}
+  details.help td:first-child{font-family:var(--font-heading);font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap}
+  .footnote{margin:36px 0 0;text-align:center;font-size:13.5px;font-weight:500;font-style:italic;line-height:1.6;color:var(--ink-faint)}
+  .foot-actions{text-align:center;margin-top:12px}
+
+  /* ---------- week arrows ---------- */
+  .week-nav{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-top:20px}
+  .wn-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;font-family:var(--font-heading);font-weight:700;font-size:18px;line-height:1.1;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:var(--radius-md);cursor:pointer;text-align:left}
+  .wn-btn.next{margin-left:auto;text-align:right}
+  .wn-btn:hover{background:var(--accent-100)}
+  .wn-btn small{display:block;margin-bottom:2px;font-family:var(--font-body);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+  .wn-btn svg{width:22px;height:22px;flex:none}
+
+  /* ---------- toast ---------- */
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--radius-md);font-size:14.5px;line-height:1.45;max-width:min(92vw,460px);text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:60}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #flash{position:fixed;inset:0;background:rgba(158,58,43,.2);opacity:0;pointer-events:none;z-index:40}
+  #flash.go{animation:scr .9s ease-out}
+
+  /* the idle dance: a few small moves, then a breather. Three routines: sway and hop / shimmy / step and twist */
+  @keyframes dance0{
+    0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+    9%{transform:translate(-3px,-5px) rotate(-6deg) scale(.98,1.03)}
+    18%{transform:translate(-3px,0) rotate(-3deg) scale(1.04,.96)}
+    27%{transform:translate(3px,-5px) rotate(6deg) scale(.98,1.03)}
+    36%{transform:translate(3px,0) rotate(3deg) scale(1.04,.96)}
+    45%{transform:translate(0,0) rotate(0) scale(1,1)}
+    55%{transform:translate(0,-9px) rotate(0) scale(.96,1.06)}
+    63%{transform:translate(0,0) rotate(0) scale(1.07,.93)}
+    72%{transform:translate(0,0) rotate(0) scale(1,1)}
+  }
+  @keyframes dance1{
+    0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+    7%{transform:translate(-4px,0) rotate(-8deg)}
+    14%{transform:translate(4px,0) rotate(8deg)}
+    21%{transform:translate(-4px,0) rotate(-8deg)}
+    28%{transform:translate(4px,0) rotate(8deg)}
+    36%{transform:translate(0,0) rotate(0)}
+    50%{transform:translate(0,-8px) rotate(0) scale(.97,1.05)}
+    58%{transform:translate(0,0) rotate(0) scale(1.06,.94)}
+    67%{transform:translate(0,-4px) rotate(4deg) scale(1,1)}
+    75%{transform:translate(0,0) rotate(0) scale(1.04,.96)}
+    84%{transform:translate(0,0) rotate(0) scale(1,1)}
+  }
+  @keyframes dance2{
+    0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+    10%{transform:translate(2px,-6px) rotate(5deg)}
+    20%{transform:translate(0,0) rotate(0) scale(1.05,.95)}
+    30%{transform:translate(-2px,-6px) rotate(-5deg) scale(1,1)}
+    40%{transform:translate(0,0) rotate(0) scale(1.05,.95)}
+    50%{transform:translate(0,-3px) rotate(0) scale(.98,1.03)}
+    58%{transform:translate(3px,-2px) rotate(10deg) scale(1,1)}
+    66%{transform:translate(-3px,-2px) rotate(-10deg)}
+    74%{transform:translate(0,0) rotate(0)}
+  }
+  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  @keyframes jump{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-22px) scale(.95,1.06)}60%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1,1)}}
+  @keyframes pop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes spark{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.2);opacity:0}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @keyframes flash{0%,100%{opacity:0}50%{opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes flop{0%{transform:rotate(0) translate(0,0)}60%{transform:rotate(80deg) translate(9%,12%)}100%{transform:rotate(90deg) translate(13%,19%)}}
+  @keyframes puff{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+  @keyframes rise{0%{transform:translateY(0) scale(.95);opacity:0}12%{opacity:.95}40%{transform:translateY(-23%) translateX(6%) scale(1)}70%{transform:translateY(-51%) translateX(-6%) scale(1)}100%{transform:translateY(-74%) translateX(0) scale(.9);opacity:0}}
+  @keyframes tombpop{0%{transform:scale(0) translateY(20px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+  @keyframes leave{to{opacity:0;transform:scale(.6);width:0;margin:0 -6px}}
+  @keyframes scr{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+
+  /* ---------- race-day celebration ---------- */
+  #party{position:fixed;inset:0;z-index:80;overflow:hidden;background:rgba(255,246,230,.9);opacity:0;pointer-events:none;transition:opacity .45s;cursor:pointer}
+  #party.on{opacity:1;pointer-events:auto}
+  #party .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--font-body);font-style:italic;font-size:14px;color:var(--ink-dim);opacity:0;animation:ppHint .6s 3s forwards}
+  .pp{position:absolute;width:var(--cw);display:flex;flex-direction:column;align-items:center;gap:9px;transform:translate(-50%,-50%) scale(0);opacity:0;
+    animation:ppIn .6s cubic-bezier(.2,1.5,.4,1) var(--d) forwards}
+  .pp .say{position:relative;max-width:100%;background:var(--accent-100);border:1px solid var(--accent-300);border-radius:var(--radius-md);padding:5px 9px;
+    font-family:var(--font-heading);font-style:italic;font-weight:700;font-size:var(--fs);line-height:1.15;color:var(--ink);text-align:center;box-shadow:0 2px 0 rgba(125,84,17,.12)}
+  .pp .say::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--accent-100);border-right:1px solid var(--accent-300);border-bottom:1px solid var(--accent-300);transform:translateX(-50%) rotate(45deg)}
+  .pp .crit{width:var(--sz);animation:ppDance 1.8s ease-in-out var(--d2) infinite;transform-origin:50% 100%}
+  .pp .crit svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(32,31,29,.22))}
+  @keyframes ppIn{0%{transform:translate(-50%,-50%) scale(0) rotate(-14deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+  @keyframes ppDance{
+    0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+    12%{transform:translate(-6px,-10px) rotate(-8deg) scale(.98,1.03)}
+    24%{transform:translate(0,0) rotate(0) scale(1.05,.95)}
+    36%{transform:translate(6px,-10px) rotate(8deg) scale(.98,1.03)}
+    48%{transform:translate(0,0) rotate(0) scale(1.05,.95)}
+    62%{transform:translate(0,-14px) rotate(0) scale(.96,1.06)}
+    72%{transform:translate(0,0) rotate(0) scale(1.08,.92)}
+    84%{transform:translate(0,-3px) rotate(3deg) scale(1,1)}
+  }
+  @keyframes ppHint{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .art,.pet.dn1 .art,.pet.dn2 .art,.eyes{animation:none}
+    .pp{animation:none;opacity:1;transform:translate(-50%,-50%)}
+    .pp .crit{animation:none}
+    #party .hint{animation:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">NYCRUNS Spring Fling 10K</p>
+    <h1>Yazmi's Governor's Island 10K Training Plan</h1>
+    <p class="subtitle">Saturday, April 3, 2027 &middot; Governors Island</p>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-count"><div class="countdown-num" id="cdNum">0</div><div class="countdown-label" id="cdLabel">Days to go</div></div>
+    <div class="stat-progress">
+      <div><div class="progress-label">Workouts done</div><div class="progress-count" id="progCount">0<span>of 80</span></div></div>
+      <div class="progress-track"><div class="progress-fill" id="barfill"></div></div>
+    </div>
+  </div>
+
+  <section class="zoo" aria-labelledby="zoohd">
+    <div class="section-head">
+      <h2 id="zoohd">Yazmi's home</h2>
+      <button class="btn-outline" id="demoBtn" type="button">Demo: kill an animal</button>
+    </div>
+    <div class="zoo-row" id="zoo" aria-live="polite"></div>
+    <div class="zoo-status">
+      <div class="zoo-streak" id="meter"></div>
+      <div class="zoo-rule">Check off 5 workouts in a row and a new animal joins. If a workout is still unchecked the next day, one animal leaves. Rest days don't count either way.</div>
+    </div>
+    <div class="zoo-grave" id="grave"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Weeks"></nav>
+  <main id="week"></main>
+
+  <details class="help">
+    <summary>How the plan works</summary>
+    <p>Every run is in minutes. Most weeks have three runs (easy, harder, long), three flex days and one rest day. Weeks 2, 4 and 6 have two runs (harder and long), and the easy run's day becomes a fourth flex day. A flex day starts as Gym. Use the <i>I'm doing</i> menu to switch it to dancing, yoga, pilates or fighting, or pick Other and write in your own. To move a session, tap Swap on one day, then tap Swap here on the day you want to trade it with. Both days change places. Keep to these rules:</p>
+    <ol>
+      <li>No two runs on back-to-back days.</li>
+      <li>Fighting and dancing are never the day before the harder run or the long run. Gym, yoga and pilates can go anywhere.</li>
+      <li>In Week 12 and race week, keep your flex days easy: gym, yoga or pilates, with no sparring or contact.</li>
+    </ol>
+    <p>The tracker warns you if a layout breaks a rule. Race week is fixed to the calendar. Days that have passed are locked, but you can still tick off something you forgot to log.</p>
+    <table id="effort-levels">
+      <tr><th>Effort</th><th>What it feels like</th></tr>
+      <tr><td>Easy</td><td>You can talk in full sentences. Most of your running is here</td></tr>
+      <tr><td>Steady</td><td>A comfortable, even effort a notch above easy. You can talk in short sentences but would rather not chat. Hold the same effort the whole stretch</td></tr>
+      <tr><td>Comfortably hard</td><td>A few words at a time, not a conversation</td></tr>
+      <tr><td>10K effort</td><td>Hard but controlled, about what you could hold for the whole race. For you, about 12:00 per mile</td></tr>
+      <tr><td>Strides</td><td>Short, smooth bursts of speed, about 20 seconds each. Fast but relaxed, never a sprint. How to do them is just below</td></tr>
+    </table>
+    <h4>Your pace and the 10K</h4>
+    <p>The plan uses about 12:00 per mile (7:27 per km) as your pace. A 10K is 6.2 miles, so at that pace it takes about 74.6 minutes, or 1:14:34. Each 5K loop of the race takes about 37 minutes. Every run is in minutes, so here is what they cover at 12:00 per mile:</p>
+    <table>
+      <tr><th>Run</th><th>About</th></tr>
+      <tr><td>30 min</td><td>2.5 miles</td></tr>
+      <tr><td>45 min</td><td>3.75 miles. Your Week 1 long run</td></tr>
+      <tr><td>60 min</td><td>5 miles</td></tr>
+      <tr><td>75 min</td><td>6.25 miles, about the race distance and time</td></tr>
+      <tr><td>90 min</td><td>7.5 miles. Your longest run, about 1.2 times the race</td></tr>
+    </table>
+    <h4 id="strides-how">What are strides?</h4>
+    <p>Strides are short bursts of faster running at the end of an easy run. They loosen your legs and teach you to run fast with good form, so the harder runs and race pace feel less strange. They are not a workout. You should finish feeling better, not tired.</p>
+    <ol>
+      <li>Finish your easy running first, so you are warm. Pick a flat, dry stretch about the length of a football field.</li>
+      <li>Speed up gradually over the first 5 to 8 seconds, until you are running fast but relaxed. You should feel like you could do five more.</li>
+      <li>Hold that speed for a few seconds, then ease off. The whole thing takes about 20 seconds. Stay tall, take quick light steps and keep your shoulders and hands loose.</li>
+      <li>Walk or jog slowly for about a minute, until your breathing settles. Then do the next one.</li>
+    </ol>
+    <p>Your plan says how many: 4 in Week 1, 6 in Week 4 and 3 in the race-week shakeout. They add only about 4 to 8 minutes. Skip them on ice or snow, and stop if anything pulls or feels sharp.</p>
+    <p>Missed a run? Skip it. Never double up, and never run hard to catch up. Weeks 4 and 8 are cutback weeks, so don't skip them.</p>
+  </details>
+
+  <p class="footnote">Progress is saved in this browser on this device.</p>
+  <div class="foot-actions"><button class="btn-outline danger" id="resetBtn" type="button">Reset all progress</button></div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="flash"></div>
+<div id="party" role="dialog" aria-modal="true" aria-label="Congratulations on finishing the race"></div>
+
+<script>
+(()=>{
+'use strict';
+//#LOGIC-START
+const RACE_DATE='2027-04-03';
+const PACE=12;                                  // minutes per mile (about 7:27 per km); a 10K is 6.21 mi = about 74.6 min = 1:14:34
+const miles=min=>(min/PACE).toFixed(1);
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOWN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d));};
+const addDays=(s,n)=>{const d=pdate(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+const dowOf=s=>DOWN[pdate(s).getUTCDay()];
+const pretty=s=>{const d=pdate(s);return MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();};
+const daysBetween=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+// week: [n, phase, easyMin, harderText, harderMin, longText, longMin]
+const PLAN=[
+ [1,'Base',30,'30 min easy, then 4 strides',30,'45 min easy',45],
+ [2,'Base',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'50 min easy',50],
+ [3,'Base',30,'10 min easy · 4 × 3 min comfortably hard (2 min easy between) · 10 min easy',38,'55 min easy',55],
+ [4,'Base',30,'30 min easy, then 6 strides',30,'45 min easy (cutback)',45],
+ [5,'Build',35,'12 min easy · 8 × 60 sec uphill, hard but controlled (jog down to recover) · 10 min easy',42,'60 min easy',60],
+ [6,'Build',35,'10 min easy · 5 × 3 min comfortably hard (2 min easy between) · 10 min easy',43,'65 min: 50 easy, last 15 steady',65],
+ [7,'Build',40,'10 min easy · 20 min comfortably hard, steady · 10 min easy',40,'70 min easy',70],
+ [8,'Build',30,'10 min easy · 3 × 3 min comfortably hard (2 min easy between) · 10 min easy',33,'55 min easy (cutback)',55],
+ [9,'Peak',40,'10 min easy · 5 × 4 min at 10K effort (2 min easy between) · 10 min easy',48,'80 min easy',80],
+ [10,'Peak',40,'10 min easy · 6 × 2 min at 10K effort (2 min easy between) · 10 min easy',42,'85 min: 25 min easy · 2 × 12 min comfortably hard (4 min easy between) · 32 min easy',85],
+ [11,'Peak',40,'10 min easy · 6 × 3 min at 10K effort (2 min easy between) · 10 min easy',48,'90 min: 75 easy, last 15 steady. Longest run',90],
+ [12,'Taper',35,'10 min easy · 4 × 2 min at 10K effort (2 min easy between) · 8 min easy',32,'65 min easy',65]
+];
+const DEFAULT_ORDER=['E','GA','R','H','GB','L','F'];
+// Weeks 1-7 alternate three runs and two. In a two-run week the easy run drops out and its day becomes another flex day (gym).
+const TWO_RUN_WEEKS=[2,4,6];
+const TWO_RUN_ORDER=['GC','GA','R','H','GB','L','F'];
+const FLEX_NORMAL=['gym','dancing','yoga','pilates','fighting','other'];
+const FLEX_EASY=['gym','yoga','pilates','other'];        // Week 12 and race week: nothing with sparring or contact
+const FLEX_NAME={gym:'Gym',dancing:'Dancing',yoga:'Yoga',pilates:'Pilates',fighting:'Fighting',other:'Other'};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isRun=sid=>sid==='E'||sid==='H'||sid==='L'||sid==='S'||sid==='RACE';
+const run=(title,min,detail)=>({kind:'run',title,min,detail});
+const rest=()=>({kind:'rest',title:'Rest day',detail:'A full day off'});
+const opt=()=>({kind:'opt',title:'Optional day',detail:'Your choice: a full rest day, or an easy gym session with no leg work. Tick it off only if you do the gym. Skipping it costs you nothing'});
+// Every non-run, non-rest day is a flex day. `def` is what it starts as (gym), `easy` limits the choices, `gymNote` is shown when it is gym.
+const flexDay=(def,easy,gymNote)=>({kind:'flex',title:'Flex day',def,easy:!!easy,gymNote:gymNote||'',opts:easy?FLEX_EASY:FLEX_NORMAL});
+const flexChoice=(s,st,key)=>{ const c=(st.flex||{})[key]; return s.opts.includes(c)?c:(s.def||''); };
+const flexTitle=(s,st,key)=>{ const c=flexChoice(s,st,key); if(c==='other') return String((st.fnote||{})[key]||'').trim()||'Other'; return c?FLEX_NAME[c]:'Flex day'; };
+const flexDetail=(s,st,key)=>{ const c=flexChoice(s,st,key);
+  if(c==='gym') return s.gymNote;
+  if(!c) return s.easy?'Gym, yoga or pilates, with no sparring or contact':'Gym, dancing, yoga, pilates or fighting, your pick';
+  return s.easy?'Keep it easy, with no sparring or contact':''; };
+const titleOf=(d,st)=>d.s.kind==='flex'?flexTitle(d.s,st,d.key):d.s.title;
+
+function buildWeeks(){
+  const W=[];
+  W.push({id:'k',tab:'Kickoff',title:'Kickoff weekend',phase:'Kickoff',fixed:false,cut:false,start:'2027-01-01',order:null,def:['E','GA','R'],
+    S:{E:run('Easy run',30,'30 min easy'),GA:flexDay('gym',false),R:rest()}});
+  for(const [n,phase,eMin,hText,hMin,lText,lMin] of PLAN){
+    const taper=n===12?'Taper week: 2 sets instead of 3, nothing close to failure':'';   // shown when a flex day is gym
+    const two=TWO_RUN_WEEKS.includes(n);
+    const S={H:run('Harder run',hMin,hText),
+             L:run('Long run',lMin,lText),
+             GA:flexDay('gym',n>=12,taper),
+             GB:flexDay('gym',n>=12,taper),
+             F:flexDay('gym',n>=12,taper),R:rest()};
+    if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,eMin+' min easy');
+    W.push({id:String(n),tab:'Wk '+n,title:'Week '+n,phase,fixed:false,two,cut:n===4||n===8,start:addDays('2027-01-04',7*(n-1)),order:null,
+      def:two?TWO_RUN_ORDER:null,S});
+  }
+  W.push({id:'13',tab:'Wk 13',title:'Race week',phase:'Race',fixed:true,cut:false,start:'2027-03-29',order:['E','GL','R','O','S','RACE'],
+    S:{E:run('Easy run',20,'20 min easy'),
+       GL:flexDay('gym',true,'Keep it light. No leg work'),
+       R:rest(),
+       O:opt(),
+       S:run('Shakeout',15,'15 min easy with 3 strides. Find the QR code in your Dashboard, check your corral pace and pack for the ferry'),
+       RACE:{kind:'race',title:'Race day',detail:'Spring Fling 10K on Governors Island. Ferry at 7:00 or 7:30 AM, start at 9:00 AM. At about 12:00 per mile you should finish in roughly 1 hr 15 min. Tick this off when you cross the line'}}});
+  return W;
+}
+const WEEKS=buildWeeks();
+const STEADY_NOTE='<p class="day-note"><b>What does steady mean?</b> A comfortable, even effort, a notch above easy. Your breathing is deeper but controlled, and you can say a short sentence but would rather not chat. Settle into it and hold the same effort to the end instead of speeding up. <a href="#effort-levels" class="help-link">All effort levels</a></p>';
+const STRIDE_NOTE='<p class="day-note"><b>What is a stride?</b> A 20-second burst of speed. Ease up to fast but relaxed, never an all-out sprint, then slow down. Walk or jog for about a minute before the next one. <a href="#strides-how" class="help-link stride-link">How to do them</a></p>';
+
+function orderOf(wk,st){
+  if(wk.fixed) return wk.order;
+  const def=wk.def||DEFAULT_ORDER;                 // the kickoff weekend has 3 days, every other movable week has 7
+  const o=st.layout&&st.layout[wk.id];
+  if(Array.isArray(o)&&o.length===def.length&&def.every(x=>o.includes(x))&&new Set(o).size===o.length) return o;
+  return def;
+}
+function flatDays(st){
+  const out=[];
+  for(const wk of WEEKS){
+    orderOf(wk,st).forEach((sid,i)=>out.push({wk,i,sid,date:addDays(wk.start,i),key:wk.id+':'+sid,s:wk.S[sid]}));
+  }
+  return out;
+}
+function warnings(days,st){
+  const w={};
+  const add=(d,t)=>{ if(d.wk.fixed) return false; (w[d.date]=w[d.date]||[]).push(t); return true; };
+  for(let i=0;i<days.length-1;i++){
+    const a=days[i], b=days[i+1];
+    if(isRun(a.sid)&&isRun(b.sid)){
+      if(!add(b,'Back-to-back runs with '+dowOf(a.date))) add(a,'Back-to-back runs with '+dowOf(b.date));
+    }
+    const nextHard=b.sid==='H'?'harder run':(b.sid==='L'?'long run':null);
+    if(nextHard){
+      if(a.s.kind==='flex'){ const f=flexChoice(a.s,st,a.key); if(f==='fighting'||f==='dancing') add(a,FLEX_NAME[f]+' the day before your '+nextHard+'. Pick gym, yoga or pilates, or move this day'); }
+    }
+  }
+  return w;
+}
+// Chronological boxes (rest days skipped). 5 checked in a row = new animal.
+// Any workout dated before today (yesterday or earlier) that is still unchecked = one animal leaves.
+const counts=d=>d.sid!=='R'&&d.sid!=='O';      // rest and the optional day carry no obligation
+function simulate(days,st,today){
+  const boxes=days.filter(counts);
+  const alive=[{id:'a0',n:0}], dead=[];
+  let born=1,run=0,miss=0,pend=false,runNow=0,missNow=0;
+  for(const b of boxes){
+    if(st.checks[b.key]){
+      miss=0; run++;
+      if(run%5===0){ alive.push({id:'a'+born,n:born}); born++; }
+    }else if(b.date<today){
+      run=0;
+      if(b.date>=(st.since||'0000-00-00')){
+        miss++;
+        if(alive.length){ const k=(dead.length*5+2)%alive.length; const v=alive.splice(k,1)[0]; dead.push({id:v.id,n:v.n,date:b.date}); }
+      }else miss=0; // before you first opened the tracker: no penalty
+    }else{
+      if(!pend){pend=true;runNow=run;missNow=miss;}
+      run=0; miss=0;
+    }
+  }
+  if(!pend){runNow=run;missNow=miss;}
+  return {alive,dead,run:runNow,miss:missNow,total:boxes.length,done:boxes.filter(b=>st.checks[b.key]).length,
+    todayOpen:boxes.some(b=>b.date===today&&!st.checks[b.key])};
+}
+const weekMinutes=wk=>Object.values(wk.S).reduce((s,x)=>s+(x.kind==='run'?x.min:0),0);
+//#LOGIC-END
+
+/* ---------- animals ---------- */
+const INK='#2a2522';
+const O=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const eyeSet=(pts,o={})=>{
+  const r=o.r||6;
+  const n=pts.map(([x,y])=>o.dark
+    ?`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${x+.8}" cy="${y+.8}" r="${r*.55}" fill="${INK}"/><circle cx="${x+2}" cy="${y-.6}" r="${r*.2}" fill="#fff"/>`
+    :`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="5.8" fill="${INK}"/><circle cx="${x+1.5}" cy="${y-2}" r="1.7" fill="#fff"/>`).join('');
+  const x=pts.map(([x,y])=>`<path d="M${x-4.5} ${y-4.5}L${x+4.5} ${y+4.5}M${x+4.5} ${y-4.5}L${x-4.5} ${y+4.5}" stroke="${INK}" stroke-width="3" stroke-linecap="round" fill="none"/>`).join('');
+  return `<g class="eyes">${n}</g><g class="xeyes">${x}</g>`;
+};
+const mko=(x,y)=>`<g class="mko"><path d="M${x-9} ${y} q4.5 -6 9 0 t9 0" fill="none" ${O}/></g>`;
+const cheeks=(y=65,dx=26)=>`<ellipse cx="${60-dx}" cy="${y}" rx="5.5" ry="3.4" fill="#ff8fa3" opacity=".55"/><ellipse cx="${60+dx}" cy="${y}" rx="5.5" ry="3.4" fill="#ff8fa3" opacity=".55"/>`;
+const base=(body,belly,feet,extra='')=>`${extra}<ellipse cx="42" cy="118" rx="12" ry="5.5" fill="${feet}" ${O}/><ellipse cx="78" cy="118" rx="12" ry="5.5" fill="${feet}" ${O}/><ellipse cx="60" cy="98" rx="29" ry="21" fill="${body}" ${O}/><ellipse cx="60" cy="102" rx="16" ry="13" fill="${belly}"/>`;
+const head=(fill,rx=33,ry=31,cy=54)=>`<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${O}/>`;
+const tail=(d,color)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"/>`;
+const whisk=`<path d="M40 63 l-14 -3 M40 67 l-14 3 M80 63 l14 -3 M80 67 l14 3" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" fill="none"/>`;
+const smile=(x=60,y=65)=>`<g class="mouth"><path d="M${x} ${y} q-3 6 -8 3 M${x} ${y} q3 6 8 3" fill="none" ${O}/></g>${mko(x,y+4)}`;
+
+const ANIMALS_ALL=[
+ {name:'Biscuit',draw:()=>
+  `<ellipse cx="45" cy="22" rx="9" ry="22" fill="#fff6ee" ${O}/><ellipse cx="45" cy="24" rx="4.5" ry="14" fill="#ffb7c9"/><ellipse cx="75" cy="22" rx="9" ry="22" fill="#fff6ee" ${O}/><ellipse cx="75" cy="24" rx="4.5" ry="14" fill="#ffb7c9"/>`
+  +base('#fff6ee','#ffe3ec','#fff6ee')+head('#fff6ee')+cheeks()+eyeSet([[46,54],[74,54]])
+  +`<path d="M56.5 60 h7 l-3.5 4z" fill="#ff8fab" ${O}/>`+smile(60,64)+`<rect x="56.5" y="68" width="7" height="6" rx="1.5" fill="#fff" ${O}/>`},
+ {name:'Mochi',draw:()=>
+  tail('M86 106 q24 0 22 -26','#f2a24b')
+  +`<path d="M31 44 L29 12 L54 30Z" fill="#f2a24b" ${O}/><path d="M35 36 L34 20 L47 30Z" fill="#ffb7c9"/><path d="M89 44 L91 12 L66 30Z" fill="#f2a24b" ${O}/><path d="M85 36 L86 20 L73 30Z" fill="#ffb7c9"/>`
+  +base('#f2a24b','#ffe2b8','#f2a24b')+head('#f2a24b')
+  +`<path d="M60 25 v8 M52 27 l2 7 M68 27 l-2 7" stroke="#c9782a" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="66" rx="12" ry="8" fill="#ffe2b8"/>`
+  +cheeks(66,28)+eyeSet([[46,54],[74,54]])+`<path d="M56.5 60.5 h7 l-3.5 4z" fill="#ff8fab" ${O}/>`+smile(60,64.5)+whisk},
+ {name:'Waffles',draw:()=>
+  tail('M86 108 q18 -4 16 -22','#e0a766')
+  +base('#e0a766','#f6dfc0','#e0a766')+head('#e0a766')
+  +`<ellipse cx="76" cy="50" rx="11" ry="12" fill="#8a5a3c"/><ellipse cx="60" cy="67" rx="15" ry="11" fill="#f6dfc0"/>`
+  +`<path d="M31 36 Q13 42 18 72 Q30 78 37 56Z" fill="#8a5a3c" ${O}/><path d="M89 36 Q107 42 102 72 Q90 78 83 56Z" fill="#8a5a3c" ${O}/>`
+  +cheeks(66,30)+eyeSet([[46,52],[74,52]])+`<ellipse cx="60" cy="61" rx="6.5" ry="4.8" fill="${INK}"/>`
+  +`<g class="mouth"><path d="M60 65 v4 M60 69 q-6 5 -11 0 M60 69 q6 5 11 0" fill="none" ${O}/><path d="M56 72 q4 10 8 0z" fill="#ff7f9a" ${O}/></g>`+mko(60,73)},
+ {name:'Maple',draw:()=>
+  `<circle cx="33" cy="30" r="11" fill="#a9744f" ${O}/><circle cx="33" cy="30" r="5.5" fill="#d9a57a"/><circle cx="87" cy="30" r="11" fill="#a9744f" ${O}/><circle cx="87" cy="30" r="5.5" fill="#d9a57a"/>`
+  +base('#a9744f','#d9b28a','#a9744f')+head('#a9744f')+`<ellipse cx="60" cy="67" rx="14" ry="10" fill="#e6c79f"/>`
+  +cheeks(65,29)+eyeSet([[46,52],[74,52]])+`<ellipse cx="60" cy="62" rx="5.5" ry="4" fill="${INK}"/>`+smile(60,66)},
+ {name:'Bamboo',draw:()=>
+  `<circle cx="33" cy="30" r="11" fill="${INK}" ${O}/><circle cx="87" cy="30" r="11" fill="${INK}" ${O}/>`
+  +base('#ffffff','#f1f1f1','#2a2522')+`<ellipse cx="31" cy="95" rx="8" ry="15" transform="rotate(14 31 95)" fill="${INK}"/><ellipse cx="89" cy="95" rx="8" ry="15" transform="rotate(-14 89 95)" fill="${INK}"/>`
+  +head('#ffffff')+`<ellipse cx="46" cy="55" rx="9.5" ry="12" transform="rotate(-18 46 55)" fill="${INK}"/><ellipse cx="74" cy="55" rx="9.5" ry="12" transform="rotate(18 74 55)" fill="${INK}"/>`
+  +cheeks(68,30)+eyeSet([[46,54],[74,54]],{dark:1,r:5})+`<ellipse cx="60" cy="64" rx="5" ry="3.5" fill="${INK}"/>`+smile(60,67)},
+ {name:'Rusty',draw:()=>
+  `<path d="M86 104 q30 -2 24 -34 q-14 10 -24 24z" fill="#f08a3c" ${O}/><path d="M110 70 q-9 4 -14 14 q10 -4 17 -1z" fill="#fff"/>`
+  +`<path d="M30 44 L26 8 L54 30Z" fill="#f08a3c" ${O}/><path d="M33 36 L31 19 L45 30Z" fill="${INK}"/><path d="M90 44 L94 8 L66 30Z" fill="#f08a3c" ${O}/><path d="M87 36 L89 19 L75 30Z" fill="${INK}"/>`
+  +base('#f08a3c','#fff3e3','#2a2522')+head('#f08a3c')
+  +`<path d="M28 60 Q44 56 60 80 Q36 84 28 60Z" fill="#fff6ea"/><path d="M92 60 Q76 56 60 80 Q84 84 92 60Z" fill="#fff6ea"/>`
+  +eyeSet([[46,53],[74,53]])+`<ellipse cx="60" cy="68" rx="4.6" ry="3.4" fill="${INK}"/>`+smile(60,71)},
+ {name:'Hopper',draw:()=>
+  base('#74c365','#d6f0c2','#74c365')+head('#74c365',36,29,60)
+  +`<circle cx="40" cy="32" r="14" fill="#74c365" ${O}/><circle cx="80" cy="32" r="14" fill="#74c365" ${O}/>`
+  +eyeSet([[40,32],[80,32]],{dark:1,r:9})+cheeks(68,31)
+  +`<circle cx="55" cy="58" r="1.8" fill="${INK}"/><circle cx="65" cy="58" r="1.8" fill="${INK}"/>`
+  +`<g class="mouth"><path d="M36 66 Q60 88 84 66" fill="none" ${O}/></g>`+mko(60,72)},
+ {name:'Truffle',draw:()=>
+  `<path d="M34 34 L28 12 L52 26Z" fill="#ff9bb3" ${O}/><path d="M86 34 L92 12 L68 26Z" fill="#ff9bb3" ${O}/>`
+  +base('#ffadc0','#ffd3de','#ff8fab')+head('#ffadc0')+cheeks(66,31)+eyeSet([[46,50],[74,50]])
+  +`<ellipse cx="60" cy="64" rx="14" ry="10" fill="#ff8fab" ${O}/><ellipse cx="55" cy="64" rx="2.2" ry="3.6" fill="#b33a5b"/><ellipse cx="65" cy="64" rx="2.2" ry="3.6" fill="#b33a5b"/>`
+  +`<g class="mouth"><path d="M52 77 q8 5 16 0" fill="none" ${O}/></g>`+mko(60,79)},
+ {name:'Pebble',draw:()=>
+  `<ellipse cx="29" cy="94" rx="7" ry="16" transform="rotate(12 29 94)" fill="#3d4a7a" ${O}/><ellipse cx="91" cy="94" rx="7" ry="16" transform="rotate(-12 91 94)" fill="#3d4a7a" ${O}/>`
+  +base('#3d4a7a','#ffffff','#ff9f1c')+head('#3d4a7a')
+  +`<path d="M38 52 Q47 42 60 52 Q73 42 82 52 Q88 70 60 80 Q32 70 38 52Z" fill="#fff"/>`
+  +cheeks(68,27)+eyeSet([[47,55],[73,55]])+`<path d="M54 63 Q60 59 66 63 Q60 75 54 63Z" fill="#ff9f1c" ${O}/>`},
+ {name:'Hoot',draw:()=>
+  `<path d="M32 38 L30 10 L52 26Z" fill="#8f6240" ${O}/><path d="M88 38 L90 10 L68 26Z" fill="#8f6240" ${O}/>`
+  +base('#9b6b45','#f3dfc1','#ff9f1c')+`<ellipse cx="32" cy="96" rx="8" ry="16" fill="#85583a" ${O}/><ellipse cx="88" cy="96" rx="8" ry="16" fill="#85583a" ${O}/>`
+  +`<path d="M50 92 q4 4 8 0 M62 92 q4 4 8 0 M56 102 q4 4 8 0" stroke="#c9a77a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+  +head('#9b6b45',34,31)+`<circle cx="46" cy="54" r="15" fill="#f3dfc1" ${O}/><circle cx="74" cy="54" r="15" fill="#f3dfc1" ${O}/>`
+  +eyeSet([[46,54],[74,54]],{dark:1,r:8.5})+`<path d="M55 61 L65 61 L60 72Z" fill="#ff9f1c" ${O}/>`},
+ {name:'Leo',draw:()=>{
+  let m='';for(let a=0;a<12;a++){const t=a*Math.PI/6;m+=`<circle cx="${(60+34*Math.cos(t)).toFixed(1)}" cy="${(56+34*Math.sin(t)).toFixed(1)}" r="13" fill="#c26a1f" ${O}/>`;}
+  return tail('M86 106 q22 -2 20 -22','#f4c15e')+base('#f4c15e','#fbe3a8','#f4c15e')+m+`<circle cx="60" cy="56" r="36" fill="#c26a1f"/>`
+  +`<circle cx="40" cy="31" r="8" fill="#f4c15e" ${O}/><circle cx="80" cy="31" r="8" fill="#f4c15e" ${O}/>`
+  +head('#f4c15e',29,28,57)+`<ellipse cx="60" cy="68" rx="12" ry="9" fill="#fbe3a8"/>`+cheeks(66,25)+eyeSet([[48,53],[72,53]])
+  +`<path d="M55.5 62 h9 l-4.5 5z" fill="#a8553d" ${O}/>`+smile(60,66)}},
+ {name:'Quackers',draw:()=>
+  `<path d="M58 24 q-7 -12 2 -14 q3 5 -2 14" fill="#ffd84d" ${O}/>`
+  +base('#ffd84d','#fff0a6','#ff9f1c')+`<ellipse cx="32" cy="98" rx="8" ry="14" transform="rotate(10 32 98)" fill="#ffc92e" ${O}/><ellipse cx="88" cy="98" rx="8" ry="14" transform="rotate(-10 88 98)" fill="#ffc92e" ${O}/>`
+  +head('#ffd84d')+cheeks(66,30)+eyeSet([[46,50],[74,50]])
+  +`<ellipse cx="60" cy="66" rx="16" ry="8.5" fill="#ff9f1c" ${O}/><path d="M45 66 h30" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`},
+ {name:'Ollie',draw:()=>
+  `<circle cx="28" cy="38" r="16" fill="#b8bcc8" ${O}/><circle cx="28" cy="38" r="8.5" fill="#f1dce4"/><circle cx="92" cy="38" r="16" fill="#b8bcc8" ${O}/><circle cx="92" cy="38" r="8.5" fill="#f1dce4"/>`
+  +base('#b8bcc8','#e6e8ee','#b8bcc8')+head('#b8bcc8')+cheeks(70,30)+eyeSet([[44,52],[76,52]])
+  +`<ellipse cx="60" cy="62" rx="7.5" ry="10" fill="${INK}"/><ellipse cx="58" cy="58" rx="2" ry="2.6" fill="#fff" opacity=".6"/>`
+  +`<g class="mouth"><path d="M54 76 q6 5 12 0" fill="none" ${O}/></g>`+mko(60,78)},
+ {name:'Banjo',draw:()=>
+  tail('M88 104 q24 -2 18 -24 q-3 -8 -11 -4','#8a5a3c')
+  +`<circle cx="26" cy="56" r="11" fill="#8a5a3c" ${O}/><circle cx="26" cy="56" r="6" fill="#f0cfa0"/><circle cx="94" cy="56" r="11" fill="#8a5a3c" ${O}/><circle cx="94" cy="56" r="6" fill="#f0cfa0"/>`
+  +base('#8a5a3c','#f0cfa0','#8a5a3c')+head('#8a5a3c')
+  +`<path d="M60 44 Q38 38 36 58 Q36 80 60 82 Q84 80 84 58 Q82 38 60 44Z" fill="#f0cfa0"/>`
+  +cheeks(68,26)+eyeSet([[49,56],[71,56]])+`<circle cx="56" cy="66" r="1.7" fill="${INK}"/><circle cx="64" cy="66" r="1.7" fill="${INK}"/>`
+  +`<g class="mouth"><path d="M50 72 Q60 81 70 72" fill="none" ${O}/></g>`+mko(60,76)}
+];
+const ANIMALS=[5, 4, 9, 10, 0, 3, 1, 2, 13, 8, 12, 11, 6, 7].map(i=>ANIMALS_ALL[i]);   // each runner meets the animals in their own order
+const animalSVG=(n,extraClass='')=>`<svg viewBox="-2 -4 124 132" class="${extraClass}" aria-hidden="true"${n>=ANIMALS.length?` style="filter:hue-rotate(${Math.floor(n/ANIMALS.length)*70}deg)"`:''}>${ANIMALS[n%ANIMALS.length].draw()}</svg>`;
+const animalName=n=>ANIMALS[n%ANIMALS.length].name+(n>=ANIMALS.length?' Jr.':'');
+const TOMB=`<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M8 66 V26 Q8 6 30 6 Q52 6 52 26 V66Z" fill="#cfd3da" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><text x="30" y="32" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui,sans-serif" fill="${INK}">RIP</text><path d="M19 44 h22 M24 53 h12" stroke="#9aa0ab" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const RUNNER='Yazmi';
+const QUOTES=["One step at a time still gets you there.",`Go ${RUNNER}, go!`,"You showed up. That's the hard part.","Slow miles are still miles!","Strong legs, bigger heart.",`Proud of you, ${RUNNER}!`,"Today's effort is April's finish line.","Be proud of every single minute.","Progress, not perfection.",`Future ${RUNNER} says thanks!`,"Tiny wins add up to big races.","Breathe in, run on.","You've got this, one minute at a time.","Rest is part of the plan too.","Corners are just chances to speed up.","Every check mark is a promise kept.","Cold air, warm heart. Let's go!",`${RUNNER}, Governors Island is waiting for you.`,"Trust the work you've already done.","Easy days make hard days possible.","You are stronger than your excuses.","Lace up. The hardest part is the door.",`Look how far you've come, ${RUNNER}!`,"Consistency beats intensity.","Smile at the start, smile at the finish.",`${RUNNER}, you belong on that start line.`,"Make future you proud today.",`Another day, another win, ${RUNNER}!`,`Keep going, ${RUNNER}. We believe in you!`,`Tired means you're getting fitter, ${RUNNER}.`,`Run happy, ${RUNNER}!`,`Believe it, ${RUNNER}. Then run it.`,"Show up, check the box, repeat.","Little by little becomes a lot.","The best run is the one you do.",`You're building something great, ${RUNNER}!`,"Wind in your face, joy in your stride."];
+const LAST_WORDS=["Tell them I tried...","Keep running without me!","I'll be back... maybe.","Don't give up now!","Missed one?! Oh nooo...",`Run for me, ${RUNNER}!`];
+
+/* ---------- state ---------- */
+const KEY='gi10k-tracker-yazmi-v1';
+const mem={};
+const loadRaw=()=>{try{return localStorage.getItem(KEY);}catch(e){return mem[KEY]||null;}};
+const saveRaw=v=>{try{localStorage.setItem(KEY,v);}catch(e){mem[KEY]=v;}};
+function loadState(){
+  let s={};
+  try{s=JSON.parse(loadRaw()||'{}')||{};}catch(e){s={};}
+  const flex={}; for(const [k,v] of Object.entries(s.flex||{})) flex[k.includes(':')?k:k+':F']=v;   // older saves kept one choice per week
+  return {checks:s.checks||{},layout:s.layout||{},flex,fnote:(s.fnote&&typeof s.fnote==='object')?s.fnote:{},shown:Array.isArray(s.shown)?s.shown:null,tab:s.tab||null,since:typeof s.since==='string'?s.since:null};
+}
+let st=loadState();
+const save=()=>saveRaw(JSON.stringify(st));
+
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const localToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const override=(new URLSearchParams(location.search).get('today')||'');
+const hasOverride=/^\d{4}-\d{2}-\d{2}$/.test(override);
+let TODAY=hasOverride?override:localToday();
+if(!st.since){st.since=TODAY;save();}
+
+function defaultTab(){
+  for(const wk of WEEKS){const n=orderOf(wk,st).length; if(TODAY>=wk.start&&TODAY<=addDays(wk.start,n-1)) return wk.id;}
+  return TODAY>RACE_DATE?'13':'k';
+}
+let tab=defaultTab();   // always open on the week that today's date falls in
+
+/* ---------- zoo ---------- */
+const zooEl=$('#zoo');
+const cards=new Map();
+const qIdx=new Map();
+let lastSim=null, killQueue=Promise.resolve(), zooInit=false;
+
+function setQuote(el,text,ms){
+  const b=el.querySelector('.bubble');
+  b.classList.add('swap');
+  setTimeout(()=>{b.querySelector('span').textContent=text;b.classList.remove('swap');},170);
+}
+function nextQuote(el){
+  const id=el.dataset.id; const i=((qIdx.get(id)??((+el.dataset.n)*5+3))+1)%QUOTES.length;
+  qIdx.set(id,i); setQuote(el,QUOTES[i]);
+}
+function spark(el){
+  const st2=el.querySelector('.stage'); const cols=['#B68235','#E1AD66','#FACB8D','#A06F24','#7D5411'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('i'); s.className='spark';
+    const a=Math.PI*2*i/12, d=40+rnd(26);
+    s.style.setProperty('--x',Math.round(Math.cos(a)*d)+'px'); s.style.setProperty('--y',Math.round(Math.sin(a)*d)+'px');
+    s.style.background=cols[i%cols.length]; st2.appendChild(s); setTimeout(()=>s.remove(),1000);
+  }
+}
+function makeCard(a,born){
+  const el=document.createElement('div');
+  el.className='pet dn'+(a.n%3)+(born?' born':''); el.dataset.id=a.id; el.dataset.n=a.n;
+  el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label',animalName(a.n)+'. Tap for a quote');
+  el.style.setProperty('--d',(-(a.n*0.7)%3.4).toFixed(2)+'s');
+  const qi=(a.n*5+3)%QUOTES.length; qIdx.set(a.id,qi);
+  el.innerHTML=`<div class="bubble"><span>${born?`Hi, I'm ${animalName(a.n)}!`:QUOTES[qi]}</span></div>
+  <div class="stage"><div class="art">${animalSVG(a.n)}</div>
+  <div class="stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+  <div class="puff"></div><div class="ghost">${animalSVG(a.n)}</div><div class="tomb">${TOMB}</div></div>
+  <div class="nm">${animalName(a.n)}</div>`;
+  if(born){setTimeout(()=>{el.classList.remove('born');setQuote(el,QUOTES[qi]);},2400);spark(el);}
+  return el;
+}
+function addCard(a,born){
+  if(cards.has(a.id)) return;
+  const el=makeCard(a,born); cards.set(a.id,el);
+  const kids=[...zooEl.querySelectorAll('.pet')]; const nxt=kids.find(k=>+k.dataset.n>a.n);
+  zooEl.insertBefore(el,nxt||null); updateEmpty();
+  if(born) talk(el,2600);
+}
+function updateEmpty(){
+  let e=zooEl.querySelector('.empty');
+  if(cards.size===0){ if(!e){e=document.createElement('div');e.className='empty zoo-empty';e.textContent='Nobody is home right now. Check off 5 workouts in a row to bring a friend back.';zooEl.appendChild(e);} }
+  else if(e) e.remove();
+  $('section.zoo').classList.toggle('dense',cards.size>6);
+}
+const talkT=new WeakMap();
+function placeBubble(el){
+  if(!$('section.zoo').classList.contains('dense')) return;
+  const b=el.querySelector('.bubble'); b.style.setProperty('--shift','0px');
+  const r=b.getBoundingClientRect(), m=8; let sh=0;
+  if(r.left<m) sh=m-r.left; else if(r.right>innerWidth-m) sh=innerWidth-m-r.right;
+  b.style.setProperty('--shift',Math.round(sh)+'px');
+}
+function talk(el,ms){
+  el.classList.add('talk'); placeBubble(el);
+  clearTimeout(talkT.get(el)); talkT.set(el,setTimeout(()=>el.classList.remove('talk'),ms));
+}
+function flashScreen(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+function killAnimation(el){
+  return new Promise(res=>{
+    if(el.runAbort) el.runAbort();
+    el.dying=true; el.classList.add('dying');
+    setQuote(el,LAST_WORDS[rnd(LAST_WORDS.length)]);
+    el.classList.add('talk'); placeBubble(el);
+    flashScreen();
+    setTimeout(()=>el.classList.add('ko'),450);
+    setTimeout(()=>{el.classList.remove('dying');el.classList.add('flop');},800);
+    setTimeout(()=>el.classList.add('ghosting'),1250);
+    setTimeout(()=>el.classList.add('tomb-up'),1800);
+    setTimeout(()=>el.classList.add('leaving'),4300);
+    setTimeout(()=>{el.remove();res();},4800);
+  });
+}
+function queueKill(id){
+  const el=cards.get(id); if(!el||el.dying) return;
+  el.dying=true;
+  killQueue=killQueue.then(async()=>{
+    await killAnimation(el); cards.delete(id); updateEmpty();
+    const why=(lastSim&&lastSim.dead.find(a=>a.id===id)); 
+    toast(`${animalName(+el.dataset.n)} left home. ${why?dowOf(why.date)+"'s workout":'A workout'} wasn't checked off. Check off the next one to start earning friends back.`);
+    if(lastSim) syncZoo(lastSim);
+  });
+}
+function syncZoo(sim){
+  lastSim=sim;
+  if(!zooInit){ zooInit=true; (st.shown||[]).forEach(p=>addCard(p,false)); }
+  const cur=new Set(sim.alive.map(a=>a.id));
+  for(const [id,el] of cards){ if(id.startsWith('demo')) continue; if(!cur.has(id)&&!el.dying) queueKill(id); }
+  for(const a of sim.alive){ if(!cards.has(a.id)) addCard(a, st.shown!==null); }
+  st.shown=sim.alive.map(a=>({id:a.id,n:a.n})); save(); updateEmpty();
+}
+/* tap an animal: it zooms toward you, runs off one side, and runs back in to its spot */
+function runAway(el){
+  if(el.running||el.dying||el.classList.contains('born')) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.classList.remove('cheer'); void el.offsetWidth; el.classList.add('cheer'); setTimeout(()=>el.classList.remove('cheer'),700); return;
+  }
+  const stage=el.querySelector('.stage'), art=el.querySelector('.art');
+  const r=stage.getBoundingClientRect(), vw=innerWidth, vh=innerHeight;
+  if(r.bottom<0||r.top>vh) return;                       // off-screen: nothing to see
+  el.running=true;
+  const runner=document.createElement('div'); runner.className='runner';
+  runner.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  runner.innerHTML=animalSVG(+el.dataset.n);
+  document.body.appendChild(runner); art.style.visibility='hidden';
+
+  const size=Math.min(vw*0.62,vh*0.42,280), S=size/r.width;
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const dxC=vw/2-cx, dyC=vh*0.46-cy;                     // spot near the middle of the screen, close to you
+  const dir=Math.random()<0.5?-1:1;                      // 1 = runs off to the right
+  const xOff=dir>0?(vw+size/2+40-cx):-(cx+size/2+40);    // fully past the edge
+  const xRe =dir>0?-(cx+size*0.7):(vw-cx+size*0.7);      // comes back in from the opposite edge
+  const sh=a=>`drop-shadow(0px ${(22*a).toFixed(1)}px ${(18*a).toFixed(1)}px rgba(32,31,29,${(.28*a).toFixed(3)}))`;
+  const K=[], put=(o,x,y,sc,rot,sa)=>K.push({offset:+o.toFixed(4),transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`,filter:sh(sa)});
+  // 1) comes toward you (0 - .18), 2) waves hello (.18 - .34)
+  put(0,0,0,1,0,0);
+  put(.10,dxC*.55,dyC*.55-26,1+(S-1)*.5,-5*dir,.5);
+  put(.18,dxC,dyC,S,0,1);
+  put(.22,dxC,dyC-10,S*1.03,-6,1); put(.26,dxC,dyC,S,6,1); put(.30,dxC,dyC-8,S*1.03,-4,1); put(.34,dxC,dyC,S,0,1);
+  // 3) runs off (.34 - .62): hops, leaning into the run, shrinking into the distance
+  const N=16;
+  for(let i=1;i<=N;i++){
+    const u=i/N, hop=Math.abs(Math.sin(u*Math.PI*6))*28*(1-.3*u);
+    put(.34+.28*u, dxC+(xOff-dxC)*u*u, dyC*(1-u)-hop, S*(1-.25*u), dir*11, 1-.5*u);
+  }
+  // 4) gone for a moment, then 5) runs back in from the other side and slows to a stop in its spot
+  put(.66,xRe,0,1.25,dir*10,.5);
+  const M=14;
+  for(let i=1;i<=M;i++){
+    const u=i/M, e=1-(1-u)*(1-u), hop=Math.abs(Math.sin(u*Math.PI*5))*22*(1-u);
+    put(.66+.27*u, xRe*(1-e), -hop, 1.25-.25*e, dir*8*(1-u), .5*(1-u));
+  }
+  put(.955,0,-14,1.04,0,0); put(1,0,0,1,0,0);
+  const anim=runner.animate(K,{duration:5200,easing:'linear',fill:'forwards'});
+  const done=()=>{ if(!el.running) return; el.running=false; el.runAbort=null; runner.remove(); art.style.visibility=''; };
+  el.runAbort=()=>{ anim.cancel(); done(); };
+  anim.onfinish=done; anim.oncancel=done;
+}
+function cheer(){
+  const live=[...cards.values()].filter(e=>!e.dying&&!e.running&&!e.classList.contains('born')); if(!live.length) return;
+  const el=live[rnd(live.length)];
+  el.classList.remove('cheer'); void el.offsetWidth; el.classList.add('cheer'); nextQuote(el); talk(el,2400);
+  setTimeout(()=>el.classList.remove('cheer'),700);
+}
+zooEl.addEventListener('click',e=>{const p=e.target.closest('.pet'); if(!p||p.dying) return; nextQuote(p); talk(p,4800); runAway(p);});
+zooEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('pet')){e.preventDefault();nextQuote(e.target);talk(e.target,4800);runAway(e.target);}});
+
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),5200);}
+
+/* ---------- race-day celebration: every animal floods the screen with congratulations ---------- */
+const CONGRATS=[`You did it, ${RUNNER}!`,`${RUNNER} is a 10K finisher!`,"Governors Island is yours!","Look at you go!",`So proud of you, ${RUNNER}!`,"All that training paid off!","Two loops, done!","You crushed it!","Finish line? Crossed!","What a day!","Every step counted!",`Absolutely legendary, ${RUNNER}!`,`Champion ${RUNNER}!`,"That was amazing!",`Go celebrate, ${RUNNER}!`,"Told you so!","Spring Fling? Done!","April 3rd belongs to you!","Strong legs, bigger heart!","Hooray, hooray!","13 weeks well spent!","You ran the whole thing!"];
+const partyEl=$('#party'); let partyTimer=null, partyOn=false;
+function endParty(){
+  if(!partyOn) return; partyOn=false; clearTimeout(partyTimer);
+  partyEl.classList.remove('on'); setTimeout(()=>{ if(!partyOn) partyEl.innerHTML=''; },500);
+}
+function celebrate(){
+  if(partyOn) return; partyOn=true;
+  let crew=(lastSim?lastSim.alive:[]).slice();
+  if(!crew.length&&lastSim) crew=lastSim.dead.slice();          // nobody left? the ones who left come back to cheer
+  if(!crew.length) crew=[0,3,6,9].map(n=>({id:'x'+n,n}));
+  const vw=innerWidth, vh=innerHeight;
+  const cols=Math.max(3,Math.floor(vw/118)), rows=Math.max(4,Math.floor(vh/145));
+  const cw=vw/cols, ch=vh/rows, total=Math.min(cols*rows,36);
+  const cells=[...Array(cols*rows).keys()].sort(()=>Math.random()-.5).slice(0,total);
+  const msgs=CONGRATS.slice().sort(()=>Math.random()-.5);
+  const fs=Math.max(12.5,Math.min(16,cw/9.5)), sz=Math.max(44,Math.min(84,cw*.5,ch*.42));
+  let html='';
+  cells.forEach((cell,i)=>{
+    const c=cell%cols, r=Math.floor(cell/cols), a=crew[i%crew.length];
+    const hh=(3*fs*1.15+10+9+sz*1.065)/2+16, hw=cw*.45+8;                    // keep the whole block (message + animal) on screen
+    const x=Math.max(hw,Math.min(vw-hw,c*cw+cw/2+(Math.random()-.5)*cw*.08)), y=Math.max(hh,Math.min(vh-hh,r*ch+ch/2+(Math.random()-.5)*ch*.1));
+    const d=(i*0.085+Math.random()*.15).toFixed(2), d2=(Math.random()*1.2).toFixed(2);
+    html+=`<div class="pp" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--cw:${(cw*.9).toFixed(0)}px;--d:${d}s;--d2:${d2}s;--fs:${fs.toFixed(1)}px;--sz:${sz.toFixed(0)}px"><div class="say">${msgs[i%msgs.length]}</div><div class="crit">${animalSVG(a.n)}</div></div>`;
+  });
+  partyEl.innerHTML=html+'<div class="hint">Tap anywhere to close</div>';
+  void partyEl.offsetWidth; partyEl.classList.add('on');
+  partyTimer=setTimeout(endParty,13000);
+}
+partyEl.addEventListener('click',endParty);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&partyOn) endParty();});
+
+/* ---------- demo: a plain button, no password ---------- */
+let demoRunning=false;
+const demoBtn=$('#demoBtn'), DEMO_LABEL=demoBtn.textContent;
+demoBtn.addEventListener('click',runDemo);
+async function runDemo(){
+  if(demoRunning) return; demoRunning=true;
+  demoBtn.disabled=true; demoBtn.textContent='Playing demo\u2026';
+  try{
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ids=[...cards.keys()].filter(id=>{const c=cards.get(id); return !c.dying&&!c.running&&!id.startsWith('demo');});
+    let id;
+    if(!ids.length){ id='demo'; addCard({id,n:rnd(ANIMALS.length)},true); await sleep(1200); }   // empty zoo: bring in a stand-in
+    else id=ids[rnd(ids.length)];
+    const el=cards.get(id);
+    el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); await sleep(reduce?100:650);
+    await killAnimation(el); cards.delete(id); updateEmpty();
+    toast(`That was just a demo. Nobody was harmed, and ${RUNNER}'s home is back to normal.`);
+    if(lastSim) syncZoo(lastSim);
+  } finally { demoRunning=false; demoBtn.disabled=false; demoBtn.textContent=DEMO_LABEL; }
+}
+
+/* ---------- rendering ---------- */
+function renderTabs(days){
+  const nowTab=defaultTab();
+  $('#tabs').innerHTML=WEEKS.map(wk=>{
+    const bx=days.filter(d=>d.wk===wk&&counts(d)); const dn=bx.filter(d=>st.checks[d.key]).length;
+    const sel=wk.id===tab;
+    return `<button class="tab${dn===bx.length?' full':''}${wk.id===nowTab?' now':''}" role="tab" aria-selected="${sel}" aria-label="${wk.title}, ${dn} of ${bx.length} done" title="${dn} of ${bx.length} done" data-tab="${wk.id}"><span class="t1">${wk.tab}</span><span class="t2">${pretty(wk.start)}</span><span class="tbar"><i style="width:${Math.round(dn/bx.length*100)}%"></i></span></button>`;
+  }).join('');
+  const act=$('#tabs [aria-selected=true]'); if(act){ const c=$('#tabs'); c.scrollLeft=act.offsetLeft-(c.clientWidth-act.offsetWidth)/2; }
+}
+const KICK={run:'Run',gym:'Gym',flex:'Flex day',rest:'Rest',race:'Race',opt:'Optional'};
+const SWAP_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h10M10.5 3L13 5.5 10.5 8"/><path d="M13 10.5H3M5.5 8L3 10.5 5.5 13"/></svg>';
+const ARROW_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>';
+const ARROW_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+let swapFrom=null; // slot index (within the week) of the day being swapped
+function renderWeek(days,warn){
+  const wk=WEEKS.find(w=>w.id===tab); const ds=days.filter(d=>d.wk===wk);
+  const fs=days.find(x=>x.s.kind==='run'&&/stride/i.test(x.s.detail)), firstStride=fs&&fs.key;
+  const fy=days.find(x=>x.s.kind==='run'&&/\bsteady\b/i.test(x.s.detail)), firstSteady=fy&&fy.key;
+  const last=addDays(wk.start,ds.length-1);
+  if(wk.fixed||swapFrom===null||swapFrom>=ds.length) swapFrom=null;
+  const swapping=swapFrom!==null;
+  const srcTitle=swapping?esc(titleOf(ds[swapFrom],st)):'';
+  const rows=ds.map((d,idx)=>{
+    const s=d.s; const title=esc(titleOf(d,st)); const detail=s.kind==='flex'?flexDetail(s,st,d.key):s.detail; const checkable=d.sid!=='R'; const done=!!st.checks[d.key];
+    const past=d.date<TODAY, isToday=d.date===TODAY, missed=past&&!done&&checkable&&counts(d)&&d.date>=(st.since||'');
+    const movable=!wk.fixed&&d.date>=TODAY;
+    const isSource=swapping&&idx===swapFrom, isTarget=swapping&&!isSource&&movable;
+    let flexHTML='';
+    if(s.kind==='flex'){
+      const cur=flexChoice(s,st,d.key), note=(st.fnote||{})[d.key]||'';
+      flexHTML=`<div class="flexsel"><label for="fx-${d.key}">I'm doing</label><select id="fx-${d.key}" class="flexsel-input" data-fx="${d.key}">${s.def?'':'<option value="">Pick one</option>'}${s.opts.map(o=>`<option value="${o}"${cur===o?' selected':''}>${FLEX_NAME[o]}</option>`).join('')}</select>${cur==='other'?`<input type="text" class="flexsel-other" data-fx="${d.key}" maxlength="30" value="${esc(note)}" placeholder="Write in what you're doing" aria-label="What are you doing on ${dowOf(d.date)}?" autocomplete="off" enterkeyhint="done">`:''}</div>`;
+    }
+    const ws=(warn[d.date]||[]).map(t=>`<div class="warn">Heads up: ${t}</div>`).join('');
+    const pattern=(s.kind==='run'&&s.detail.includes(' · '))?' pattern-detail':'';
+    const noteHTML=(d.key===firstStride?STRIDE_NOTE:'')+(d.key===firstSteady?STEADY_NOTE:'');   // each term is defined once, where it first appears in the plan
+    const act=checkable
+      ?`<label class="check-btn"><input class="chk" type="checkbox" data-key="${d.key}" data-on="${dowOf(d.date)} ${pretty(d.date)}" aria-label="${title} on ${dowOf(d.date)} ${pretty(d.date)}"${done?' checked':''}></label>`
+      :`<span class="rest-note">rest</span>`;
+    let mvs='';
+    if(!wk.fixed){
+      if(isSource) mvs=`<button class="swap-btn active" data-i="${idx}" aria-pressed="true" aria-label="Cancel swapping ${title}">${SWAP_ICON}<span class="swap-label">Cancel</span></button>`;
+      else if(isTarget) mvs=`<button class="swap-btn target" data-i="${idx}" aria-label="Swap ${srcTitle} with ${title} on ${dowOf(d.date)}">${SWAP_ICON}<span class="swap-label">Swap here</span></button>`;
+      else mvs=`<button class="swap-btn" data-i="${idx}" aria-label="Swap ${title} with another day"${movable&&!swapping?'':' disabled'}>${SWAP_ICON}<span class="swap-label">Swap</span></button>`;
+    }
+    return `<li class="day-row ${d.sid}${done?' done':''}${missed?' missed':''}${isToday?' today':''}${isSource?' source':''}${isTarget?' target':''}">
+      <div class="day-date"><div class="dow">${dowOf(d.date)}</div><div class="dnum">${+d.date.slice(8)}</div><div class="dmon">${MONTHS[+d.date.slice(5,7)-1]}</div></div>
+      <div class="day-main"><div class="day-kicker">${KICK[s.kind]}</div>
+        <h3 class="day-title"><span class="tt">${title}</span>${s.min?`<span class="dur">${s.min} min</span>`:''}${isToday?'<span class="tag today">Today</span>':''}${missed?'<span class="tag missed">Missed</span>':''}</h3>
+        ${detail?`<p class="day-detail${pattern}">${detail}</p>`:''}${noteHTML}${flexHTML}${ws}</div>
+      <div class="day-actions">${mvs}${act}</div>
+    </li>`;
+  }).join('');
+  const mins=weekMinutes(wk);
+  const hint=wk.id==='k'?'Fri Jan 1 to Sun Jan 3, then Week 1 starts Monday. To move a day, tap Swap, then tap Swap here on the day to trade it with. Past days are locked.'
+    :wk.id==='13'?'Race week is fixed to the calendar. The race is on Saturday, so Friday is the shakeout.'
+    :'To move a day, tap Swap, then tap Swap here on the day to trade it with. Past days are locked.';
+  const hintHTML=swapping
+    ?`<p class="swap-hint live" role="status">Swapping <b>${srcTitle}</b> from ${dowOf(ds[swapFrom].date)}. Tap <b>Swap here</b> on the day you want to trade it with, or tap Cancel.</p>`
+    :`<p class="swap-hint">${hint}</p>`;
+  $('#week').innerHTML=`<div class="section-head"><h2>${wk.title}</h2><div class="week-phase">${wk.phase}${wk.cut?' &middot; Cutback':''}</div></div><p class="week-range">${pretty(wk.start)} &ndash; ${pretty(last)} &middot; ${mins} min of running (about ${miles(mins)} mi)${wk.two?' &middot; <span style="white-space:nowrap">2 runs this week</span>':''}</p>${hintHTML}<ul class="day-list">${rows}</ul>${weekNav(wk)}`;
+}
+function weekNav(wk){
+  const i=WEEKS.indexOf(wk), pv=WEEKS[i-1], nx=WEEKS[i+1];
+  const L=pv?`<button type="button" class="wn-btn prev" data-go="${pv.id}" aria-label="Go to ${pv.title}">${ARROW_L}<span><small>Previous</small>${pv.title}</span></button>`:'<span></span>';
+  const R=nx?`<button type="button" class="wn-btn next" data-go="${nx.id}" aria-label="Go to ${nx.title}"><span><small>Next</small>${nx.title}</span>${ARROW_R}</button>`:'<span></span>';
+  return `<nav class="week-nav" aria-label="Switch week">${L}${R}</nav>`;
+}
+function renderTop(sim){
+  const left=daysBetween(TODAY,RACE_DATE);
+  $('#cdNum').textContent=left>0?String(left):left===0?'0':'\u2713';
+  $('#cdLabel').textContent=left>1?'Days to go':left===1?'Day to go':left===0?'Race day':'Race done';
+  $('#progCount').innerHTML=`${sim.done}<span>of ${sim.total}</span>`;
+  $('#barfill').style.width=Math.round(sim.done/sim.total*100)+'%';
+  const r=sim.run%5;
+  let m=`<span class="pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="pip${i<r?' on':''}"></i>`).join('')}</span><span>${sim.run?sim.run+' in a row':'No streak yet'} &middot; ${5-r} more for a new animal</span>`;
+  if(sim.todayOpen&&sim.alive.length) m+=`<span class="warnline">Today's workout isn't checked off yet. Check it off before midnight to keep everyone safe.</span>`;
+  $('#meter').innerHTML=m;
+  const g=$('#grave');
+  if(sim.dead.length){g.classList.add('has');g.innerHTML='<span>In loving memory:</span>'+sim.dead.map(a=>`<span class="st">${TOMB}${animalName(a.n)}</span>`).join('');}
+  else{g.classList.remove('has');g.innerHTML='';}
+}
+function render(opts={}){
+  const days=flatDays(st), warn=warnings(days,st), sim=simulate(days,st,TODAY);
+  const fk=document.activeElement&&document.activeElement.dataset?{k:document.activeElement.dataset.key,sw:document.activeElement.classList&&document.activeElement.classList.contains('swap-btn')?document.activeElement.dataset.i:undefined,fx:document.activeElement.dataset.fx,fxo:!!(document.activeElement.classList&&document.activeElement.classList.contains('flexsel-other')),tab:document.activeElement.dataset.tab}:{};
+  renderTabs(days); renderWeek(days,warn); renderTop(sim); syncZoo(sim);
+  if(fk.k) $(`.chk[data-key="${fk.k}"]`)?.focus();
+  else if(fk.sw!==undefined){const b=$(`.swap-btn[data-i="${fk.sw}"]`); (b&&!b.disabled?b:$('.swap-btn.active'))?.focus();}
+  else if(fk.fx) $(`.${fk.fxo?'flexsel-other':'flexsel-input'}[data-fx="${fk.fx}"]`)?.focus();
+  else if(fk.tab) $(`.tab[data-tab="${fk.tab}"]`)?.focus();
+  if(opts.cheer) cheer();
+}
+
+/* ---------- events ---------- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.tab; st.tab=tab; swapFrom=null; save(); render();});
+$('#week').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('chk')){ if(t.checked) st.checks[t.dataset.key]=true; else delete st.checks[t.dataset.key]; save(); render({cheer:t.checked}); if(t.checked&&t.dataset.key==='13:RACE') celebrate(); }
+  else if(t.classList.contains('flexsel-input')){
+    st.flex[t.dataset.fx]=t.value; save(); render();
+    if(t.value==='other') $(`.flexsel-other[data-fx="${t.dataset.fx}"]`)?.focus();     // ready to type what you're doing
+  }
+});
+// the write-in for "Other": no re-render while typing (that would drop the keyboard), just update the title and labels in place
+$('#week').addEventListener('input',e=>{
+  const t=e.target; if(!t.classList.contains('flexsel-other')) return;
+  st.fnote=st.fnote||{}; st.fnote[t.dataset.fx]=t.value.slice(0,30); save();
+  const row=t.closest('.day-row'), name=t.value.trim()||'Other'; if(!row) return;
+  const tt=row.querySelector('.tt'); if(tt) tt.textContent=name;
+  const c=row.querySelector('.chk'); if(c) c.setAttribute('aria-label',name+' on '+c.dataset.on);
+  const sb=row.querySelector('.swap-btn:not(.active):not(.target)'); if(sb) sb.setAttribute('aria-label','Swap '+name+' with another day');
+});
+$('#week').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('flexsel-other')){ e.preventDefault(); e.target.blur(); } });
+function goTab(id,dir){
+  tab=id; st.tab=id; swapFrom=null; save(); render();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#tabs').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+  const nb=document.querySelector('.wn-btn.'+dir)||document.querySelector('.wn-btn');
+  if(nb) nb.focus({preventScroll:true});
+}
+$('#week').addEventListener('click',e=>{
+  const wn=e.target.closest('.wn-btn');
+  if(wn){ goTab(wn.dataset.go, wn.classList.contains('next')?'next':'prev'); return; }
+  const sl=e.target.closest('.help-link');
+  if(sl){
+    e.preventDefault();
+    const help=document.querySelector('details.help'); help.open=true;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tgt=document.getElementById(sl.getAttribute('href').slice(1));
+    if(tgt) tgt.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    return;
+  }
+  const b=e.target.closest('.swap-btn'); if(!b||b.disabled) return;
+  const wk=WEEKS.find(w=>w.id===tab); const i=+b.dataset.i;
+  if(swapFrom===null){ swapFrom=i; render(); return; }          // step 1: pick the day to move
+  if(swapFrom===i){ swapFrom=null; render(); return; }          // tapped Cancel
+  const o=orderOf(wk,st).slice(); const j=swapFrom;              // step 2: pick the day to trade with
+  const nm=sid=>titleOf({s:wk.S[sid],key:wk.id+':'+sid},st);
+  const a1=nm(o[j]), d1=dowOf(addDays(wk.start,j)), a2=nm(o[i]), d2=dowOf(addDays(wk.start,i));
+  [o[i],o[j]]=[o[j],o[i]]; st.layout[wk.id]=o; swapFrom=null; save(); render();
+  toast(`Swapped: ${a1} is now on ${d2}, ${a2} is now on ${d1}.`);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&swapFrom!==null){ swapFrom=null; render(); }
+});
+let resetArmed=false;
+$('#resetBtn').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!resetArmed){resetArmed=true;b.textContent='Tap again to erase everything';setTimeout(()=>{resetArmed=false;b.textContent='Reset all progress';},4000);return;}
+  resetArmed=false; b.textContent='Reset all progress';
+  st={checks:{},layout:{},flex:{},fnote:{},shown:st.shown,tab:null,since:TODAY}; swapFrom=null; save(); tab=defaultTab(); render(); toast('Progress cleared. Fresh start!');
+});
+function refreshDay(){
+  if(hasOverride) return;
+  const t=localToday(); if(t===TODAY) return;
+  const was=defaultTab(); TODAY=t;
+  if(tab===was){ tab=defaultTab(); st.tab=tab; }     // was on "this week": follow the calendar
+  swapFrom=null; render();                           // render() re-checks yesterday's workout and plays any kill animation
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDay();});
+window.addEventListener('focus',refreshDay); window.addEventListener('pageshow',refreshDay);
+setInterval(refreshDay,30000);
+
+render();
+})();
+</script>
+</body>
+</html>
