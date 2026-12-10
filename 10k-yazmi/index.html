@@ -349,6 +349,66 @@
   .tomb svg{position:absolute;width:57%;height:63%;left:21%;top:35%}
   .pet.leaving{animation:leave .5s ease-in forwards}
 
+  /* ---------- a different cartoon exit each time (no blood, Looney Tunes style) ---------- */
+  .fx{position:absolute;pointer-events:none;z-index:4;opacity:0}
+  .fx svg,.cut svg{width:100%;height:100%;display:block;overflow:visible}
+  .pet.d-chop .stars,.pet.d-zap .stars,.pet.d-ufo .stars,.pet.d-boom .stars{display:none!important}
+  .pet.d-ufo.ghosting .ghost,.pet.d-ufo.ghosting .puff,.pet.d-boom.ghosting .ghost,.pet.d-boom.ghosting .puff{display:none}
+  /* shot: a gun pokes in, BANG, the animal is knocked flat */
+  .pet.d-shot .art,.pet.d-shot.dying .art,.pet.d-shot.flop .art{animation:dShot 1.25s ease-out forwards}
+  @keyframes dShot{0%,26%{transform:none}30%{transform:translateX(-16%) rotate(-14deg) scale(1.06,.94)}58%{transform:translateX(-30%) translateY(-22%) rotate(-62deg)}100%{transform:translateX(-36%) translateY(10%) rotate(-90deg)}}
+  .fx-gun{opacity:1;right:-72%;top:34%;width:72%;height:40%;animation:gunIn 1.2s ease-out forwards}
+  @keyframes gunIn{0%{transform:translateX(100%)}18%,24%{transform:translateX(0)}28%{transform:translateX(8%) rotate(-8deg)}34%{transform:translateX(0)}78%{transform:translateX(0)}100%{transform:translateX(120%)}}
+  .fx-bang{left:62%;top:14%;width:56%;height:56%;animation:bang .6s .26s ease-out forwards}
+  @keyframes bang{0%{opacity:0;transform:scale(.2) rotate(-12deg)}25%{opacity:1;transform:scale(1.15) rotate(4deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+  /* chop: a swinging axe, the head pops off and bounces away, the body wobbles and tips over */
+  .pet.d-chop .art,.pet.d-chop.dying .art,.pet.d-chop.flop .art{animation:none;opacity:0}
+  .cut{opacity:1;left:0;top:0;width:100%;height:100%}
+  .cut-head{clip-path:inset(-60% -60% 34% -60%);transform-origin:50% 38%;animation:cutHead 1s .34s cubic-bezier(.3,.6,.5,1) forwards}
+  .cut-body{clip-path:inset(66% -60% -60% -60%);transform-origin:50% 100%;animation:cutBody 1s .34s ease-in forwards}
+  @keyframes cutHead{0%{transform:none}30%{transform:translate(14%,-95%) rotate(150deg)}62%{transform:translate(38%,-10%) rotate(330deg)}76%{transform:translate(48%,16%) rotate(420deg)}88%{transform:translate(53%,2%) rotate(470deg)}100%{transform:translate(58%,14%) rotate(520deg)}}
+  @keyframes cutBody{0%{transform:none}18%{transform:translateX(-4%)}36%{transform:translateX(4%)}54%{transform:translateX(-3%) rotate(-4deg)}100%{transform:rotate(-86deg) translateX(-8%)}}
+  .fx-axe{left:10%;top:6%;width:80%;height:80%;animation:axe .45s .12s ease-in forwards}
+  @keyframes axe{0%{opacity:1;transform:translate(130%,0) rotate(60deg)}85%{opacity:1}100%{opacity:0;transform:translate(-140%,50%) rotate(-300deg)}}
+  .fx-swish{left:-20%;top:63%;width:140%;height:6%;border-radius:50%;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);animation:swish .3s .3s ease-out forwards}
+  @keyframes swish{0%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.1)}}
+  /* anvil: drops from above, the animal is flattened */
+  .pet.d-anvil .art,.pet.d-anvil.dying .art,.pet.d-anvil.flop .art{animation:dAnvil 1.25s ease-out forwards}
+  @keyframes dAnvil{0%,24%{transform:none}28%{transform:scale(1.35,.14)}34%{transform:scale(1.42,.12)}100%{transform:scale(1.4,.13)}}
+  .fx-anvil{opacity:1;left:8%;top:39%;width:84%;height:48%;animation:anvilDrop 1.25s forwards}
+  @keyframes anvilDrop{0%{opacity:1;transform:translateY(-260%);animation-timing-function:cubic-bezier(.6,0,1,.6)}22%{transform:translateY(0)}26%{transform:translateY(-6%)}30%{transform:translateY(0)}78%{transform:translateY(0)}99%{opacity:1;transform:translateY(-260%)}100%{opacity:0;transform:translateY(-260%)}}
+  .dust{bottom:2%;width:30%;height:22%;border-radius:50%;background:radial-gradient(circle,#fff 0 40%,rgba(215,211,211,.85) 41% 62%,rgba(215,211,211,0) 64%);animation:dust .6s .3s ease-out forwards}
+  .dust.l{left:-14%}.dust.r{right:-14%;--dx:30%}.dust.l{--dx:-30%}
+  @keyframes dust{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:translateX(var(--dx,0)) scale(1.8)}}
+  /* zap: a storm cloud, lightning, the animal flickers and is left a charred silhouette */
+  .pet.d-zap .art,.pet.d-zap.dying .art,.pet.d-zap.flop .art{animation:dZap 1.25s steps(1,end) forwards,shake .08s .28s linear 7}
+  @keyframes dZap{0%,22%{filter:none}24%{filter:invert(1) brightness(1.3)}30%{filter:none}36%{filter:invert(1)}42%{filter:brightness(3)}48%{filter:invert(1) brightness(1.3)}54%{filter:none}60%,100%{filter:brightness(.1) saturate(0)}}
+  .fx-cloud{left:-10%;top:-62%;width:120%;height:46%;animation:cloudIn 1.1s forwards}
+  @keyframes cloudIn{0%{opacity:0;transform:translateY(-30%)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30%)}}
+  .fx-bolt{left:34%;top:-24%;width:34%;height:96%;animation:bolt .5s .22s steps(1,end) forwards}
+  @keyframes bolt{0%{opacity:1}20%{opacity:0}35%{opacity:1}55%{opacity:0}70%{opacity:1}100%{opacity:0}}
+  .smk{left:44%;top:30%;width:18%;height:18%;border-radius:50%;background:rgba(80,80,90,.7);animation:smoke 1s .75s ease-out forwards}
+  .smk.s2{left:30%;animation-delay:.9s}.smk.s3{left:58%;animation-delay:1.05s}
+  @keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(.5)}100%{opacity:0;transform:translateY(-120%) scale(1.6)}}
+  /* ufo: a saucer beams the animal up and flies off */
+  .pet.d-ufo .art,.pet.d-ufo.dying .art,.pet.d-ufo.flop .art{animation:dUfo 1.25s ease-in forwards}
+  @keyframes dUfo{0%,26%{transform:none;opacity:1}100%{transform:translateY(-135%) scale(.2) rotate(560deg);opacity:0}}
+  .fx-ufo{left:-4%;top:-70%;width:108%;height:46%;animation:ufoIn 1.25s ease-in-out forwards}
+  @keyframes ufoIn{0%{opacity:1;transform:translateX(150%)}22%,78%{opacity:1;transform:none}99%{opacity:1;transform:translate(-170%,-30%)}100%{opacity:0}}
+  .fx-beam{left:20%;top:-26%;width:60%;height:126%;background:linear-gradient(rgba(255,244,160,.85),rgba(255,244,160,.18));clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);animation:beam 1.2s forwards}
+  @keyframes beam{0%,18%{opacity:0}28%,72%{opacity:1}90%,100%{opacity:0}}
+  /* boom: a stick of TNT, the animal is blasted away with a twinkle */
+  .pet.d-boom .art,.pet.d-boom.dying .art,.pet.d-boom.flop .art{animation:shake .1s linear 5,dBoom .7s .5s ease-in forwards}
+  @keyframes dBoom{0%{transform:none}100%{transform:translate(-30%,-190%) rotate(1080deg) scale(.25)}}
+  .fx-tnt{right:-8%;bottom:0;width:30%;height:42%;animation:tnt .55s forwards}
+  @keyframes tnt{0%{opacity:0;transform:translateY(-240%)}25%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0}}
+  .fx-tnt .sp{transform-box:fill-box;transform-origin:center;animation:spk .12s linear infinite alternate}
+  @keyframes spk{from{transform:scale(.6)}to{transform:scale(1.4)}}
+  .fx-boom{left:-10%;top:6%;width:120%;height:120%;animation:boomPop .6s .5s ease-out forwards}
+  @keyframes boomPop{0%{opacity:0;transform:scale(.1)}20%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+  .fx-ping{left:10%;top:-215%;width:40%;height:40%;animation:ping .6s 1s ease-out forwards}
+  @keyframes ping{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
+
   /* ---------- Tabs ---------- */
   .tabs{
     display:flex;
@@ -1067,16 +1127,39 @@ function talk(el,ms){
   clearTimeout(talkT.get(el)); talkT.set(el,setTimeout(()=>el.classList.remove('talk'),ms));
 }
 function flashScreen(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+/* ---------- a different cartoon exit each time (bloodless, Looney Tunes style) ---------- */
+const OUT='stroke="#201F1D" stroke-width="3" stroke-linejoin="round"';
+const BURST='<polygon points="50,2 61,30 92,20 72,45 98,62 66,62 70,96 50,74 30,96 34,62 2,62 28,45 8,20 39,30"';
+const SHOUT="font-size=\"21\" font-weight=\"800\" font-family=\"Impact,'Arial Black',sans-serif\"";
+const FX={
+  shot:()=>`<div class="fx fx-gun"><svg viewBox="0 0 100 50"><path d="M3 8 H72 V22 H50 L46 46 H27 L31 22 H3 Z" fill="#4a4a52" ${OUT}/><rect x="60" y="3" width="28" height="22" rx="6" fill="#5f5f6b" ${OUT}/></svg></div><div class="fx fx-bang"><svg viewBox="0 0 100 100">${BURST} fill="#FFD23F" stroke="#E4572E" stroke-width="4" stroke-linejoin="round"/><text x="50" y="58" text-anchor="middle" ${SHOUT} fill="#E4572E">BANG!</text></svg></div>`,
+  chop:el=>{const art=el.querySelector('.art').innerHTML;
+    return `<div class="fx cut cut-body">${art}</div><div class="fx cut cut-head">${art}</div><div class="fx fx-axe"><svg viewBox="0 0 100 100"><rect x="46" y="22" width="8" height="74" rx="3" fill="#B68235" ${OUT}/><path d="M54 12 Q98 4 98 40 Q98 72 54 64 Z" fill="#cfd5df" ${OUT}/></svg></div><div class="fx fx-swish"></div>`;},
+  anvil:()=>`<div class="fx fx-anvil"><svg viewBox="0 0 100 60"><path d="M6 6 H78 Q92 6 97 20 Q84 22 70 24 L66 36 H72 V46 H80 V56 H20 V46 H28 V36 H36 L32 24 H12 Q6 24 6 6 Z" fill="#6c7280" ${OUT}/><path d="M13 11 H72" stroke="#aab1be" stroke-width="3" stroke-linecap="round"/></svg></div><i class="fx dust l"></i><i class="fx dust r"></i>`,
+  zap:()=>`<div class="fx fx-cloud"><svg viewBox="0 0 120 60"><g fill="#5a6170"><circle cx="34" cy="36" r="20"/><circle cx="62" cy="27" r="24"/><circle cx="89" cy="37" r="18"/><rect x="20" y="36" width="82" height="20" rx="10"/></g></svg></div><div class="fx fx-bolt"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M26 0 L5 54 H20 L9 100 L36 38 H21 Z" fill="#FFE14D" stroke="#E8A400" stroke-width="2.5" stroke-linejoin="round"/></svg></div><i class="fx smk s1"></i><i class="fx smk s2"></i><i class="fx smk s3"></i>`,
+  ufo:()=>`<div class="fx fx-beam"></div><div class="fx fx-ufo"><svg viewBox="0 0 120 60"><ellipse cx="60" cy="24" rx="22" ry="18" fill="#bfeaff" ${OUT}/><ellipse cx="60" cy="38" rx="55" ry="16" fill="#8a93a6" ${OUT}/><g fill="#FFE14D"><circle cx="25" cy="40" r="4"/><circle cx="60" cy="46" r="4"/><circle cx="95" cy="40" r="4"/></g></svg></div>`,
+  boom:()=>`<div class="fx fx-tnt"><svg viewBox="0 0 50 70"><rect x="8" y="22" width="34" height="44" rx="4" fill="#D6453D" ${OUT}/><text x="25" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Impact,'Arial Black',sans-serif">TNT</text><path d="M25 22 Q25 10 36 6" fill="none" ${OUT}/><circle class="sp" cx="36" cy="6" r="5" fill="#FFB020"/></svg></div><div class="fx fx-boom"><svg viewBox="0 0 100 100">${BURST} fill="#FF9F1C" stroke="#D6453D" stroke-width="4" stroke-linejoin="round"/><text x="50" y="58" text-anchor="middle" ${SHOUT} fill="#fff">BOOM!</text></svg></div><div class="fx fx-ping"><svg viewBox="0 0 100 100"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40Z" fill="#fff" stroke="#FFD23F" stroke-width="5" stroke-linejoin="round"/></svg></div>`
+};
+const DEATHS=Object.keys(FX);
+let deathBag=[], lastDeath='';
+function pickDeath(){                       // every exit once before any repeats, never the same one twice in a row
+  const forced=new URLSearchParams(location.search).get('death');
+  if(forced&&FX[forced]) return forced;
+  if(!deathBag.length){ deathBag=DEATHS.slice().sort(()=>Math.random()-.5); if(deathBag[deathBag.length-1]===lastDeath) deathBag.reverse(); }
+  return lastDeath=deathBag.pop();
+}
 function killAnimation(el){
   return new Promise(res=>{
     if(el.runAbort) el.runAbort();
     el.dying=true; el.classList.add('dying');
+    const kind=matchMedia('(prefers-reduced-motion: reduce)').matches?null:pickDeath();
+    if(kind){ el.classList.add('d-'+kind); el.querySelector('.stage').insertAdjacentHTML('beforeend',FX[kind](el)); }
     setQuote(el,LAST_WORDS[rnd(LAST_WORDS.length)]);
     el.classList.add('talk'); placeBubble(el);
     flashScreen();
     setTimeout(()=>el.classList.add('ko'),450);
     setTimeout(()=>{el.classList.remove('dying');el.classList.add('flop');},800);
-    setTimeout(()=>el.classList.add('ghosting'),1250);
+    setTimeout(()=>{el.classList.add('ghosting');el.querySelectorAll('.fx').forEach(n=>n.remove());},1250);
     setTimeout(()=>el.classList.add('tomb-up'),1800);
     setTimeout(()=>el.classList.add('leaving'),4300);
     setTimeout(()=>{el.remove();res();},4800);
