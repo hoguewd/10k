@@ -316,6 +316,13 @@
   .zoo.dense .bubble::after{left:calc(50% - var(--shift,0px))}
 
   .zoo-status{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .buddy{font-family:var(--font-body);font-size:13.5px;font-weight:600;color:var(--ink-soft,var(--ink));background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:var(--radius-md);padding:5px 10px}
+  .buddy.pending{color:var(--warn-ink);background:var(--warn-bg)}
+  .buddy.done{color:#245C31;background:#E1F0E3}
+  .linkbox{margin:16px 0 0;text-align:center;font-size:13.5px;color:var(--ink-faint)}
+  .linkbox p{margin:6px 0 0}
+  .linkbox input{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--divider);border-radius:8px;padding:6px 10px;width:12em;margin:0 6px 0 0}
+  .linkbox .btn-outline{margin:0 2px}
   .zoo-streak{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--font-heading);font-weight:700;font-size:16px;line-height:1.35;color:var(--accent-700)}
   .pips{display:inline-flex;gap:4px}
   .pip{display:block;width:26px;height:3px;background:var(--neutral-300)}
@@ -748,6 +755,7 @@
     <div class="zoo-row" id="zoo" aria-live="polite"></div>
     <div class="zoo-status">
       <div class="zoo-streak" id="meter"></div>
+      <div class="buddy" id="buddy" hidden></div>
       <div class="zoo-rule">5 workouts in a row brings a new animal. A missed workout loses one.</div>
     </div>
     <div class="zoo-grave" id="grave"></div>
@@ -758,6 +766,7 @@
 
 
   <p class="footnote">Saved on this device.</p>
+  <div class="linkbox" id="link"></div>
   <div class="foot-actions"><button class="btn-outline danger" id="resetBtn" type="button">Reset all progress</button></div>
 </div>
 
@@ -895,6 +904,11 @@ function warnings(days,st){
 const isRestNow=(d,st)=>!!d.s.rest&&flexChoice(d.s,st,d.key)==='rest';
 const runDay=(d,st)=>isRun(d.sid)||(!!d.s.rest&&flexChoice(d.s,st,d.key)==='run');
 const counts=(d,st)=>d.sid!=='O'&&!isRestNow(d,st);      // a rest day and the optional day carry no obligation; a rest day switched to a workout does
+// Today's run, for the buddy link: none = no run planned, pending = not ticked yet, done = ticked.
+function runStatus(days,st,today){
+  const r=days.filter(d=>d.date===today&&runDay(d,st));
+  return !r.length?'none':r.every(d=>st.checks[d.key])?'done':'pending';
+}
 function simulate(days,st,today){
   const boxes=days.filter(d=>counts(d,st));
   const alive=[{id:'a0',n:0}], dead=[];
@@ -1307,6 +1321,59 @@ async function runDemo(){
   } finally { demoRunning=false; demoBtn.disabled=false; demoBtn.textContent=DEMO_LABEL; }
 }
 
+/* ---------- buddy link: see whether the other runner has done their run ---------- */
+const BUDDY='Jamie', ME_ID=RUNNER.toLowerCase(), BUDDY_ID=BUDDY.toLowerCase();
+const LINK_KEY='gi10k-link-v1';
+let link=''; try{ link=(JSON.parse(localStorage.getItem(LINK_KEY)||'{}').code)||''; }catch(e){}
+let buddyNow=null, lastSent='', linkOpen=false, linkMsg='';
+const canSync=()=>location.protocol!=='file:';
+function setLinkMsg(r){ linkMsg=(r&&(r.status===501||r.status===404))?"Sync isn't set up yet.":''; renderLink(); }
+function buddyPublish(days){                       // tell the other tracker whether today's run is done (only when that changes)
+  if(!link||!canSync()) return;
+  const state=runStatus(days,st,TODAY), sig=TODAY+'|'+state+'|'+link; if(sig===lastSent) return; lastSent=sig;
+  fetch('/api/buddy',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:link,who:ME_ID,date:TODAY,state})})
+    .then(r=>{ if(!r.ok) lastSent=''; setLinkMsg(r); }).catch(()=>{ lastSent=''; });
+}
+function buddyPoll(){
+  if(!link||!canSync()) return;
+  fetch('/api/buddy?who='+BUDDY_ID,{headers:{'x-buddy-code':link},cache:'no-store'})
+    .then(r=>{ setLinkMsg(r); return r.ok?r.json():null; }).then(j=>{ if(j){ buddyNow=j; renderBuddy(); } }).catch(()=>{});
+}
+function renderBuddy(days){                        // shown only when you have a run today
+  const el=$('#buddy'); if(!el) return;
+  const mine=runStatus(days||flatDays(st),st,TODAY);
+  if(!link||mine==='none'){ el.hidden=true; return; }
+  const b=buddyNow&&buddyNow.date===TODAY?buddyNow.state:'';
+  el.className='buddy'+(b==='done'?' done':b==='pending'?' pending':'');
+  el.textContent=b==='done'?'\u2713 '+BUDDY+"'s run is done":b==='pending'?BUDDY+" hasn't run yet":b==='none'?BUDDY+' has no run today':'No update from '+BUDDY+' yet';
+  el.hidden=false;
+}
+function renderLink(){
+  const el=$('#link'); if(!el) return;
+  const msg=linkMsg?`<p>${linkMsg}</p>`:'';
+  el.innerHTML=link
+    ?`Linked with ${BUDDY}. <button class="btn-outline" data-act="unlink" type="button">Unlink</button>${msg}`
+    :linkOpen
+      ?`<input id="linkCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Shared code" aria-label="Shared code"><button class="btn-outline" data-act="save" type="button">Link</button><button class="btn-outline" data-act="cancel" type="button">Cancel</button><p>Same code on both trackers, 6+ characters. Only shares whether today's run is done.</p>${msg}`
+      :`<button class="btn-outline" data-act="open" type="button">Link with ${BUDDY}</button>`;
+}
+$('#link').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]'); if(!a) return; const act=a.dataset.act;
+  if(act==='open'){ linkOpen=true; renderLink(); $('#linkCode')?.focus(); }
+  else if(act==='cancel'){ linkOpen=false; linkMsg=''; renderLink(); }
+  else if(act==='save'){
+    const code=($('#linkCode').value||'').trim().toLowerCase();
+    if(code.length<6){ linkMsg='Use at least 6 characters.'; renderLink(); $('#linkCode')?.focus(); return; }
+    link=code; linkOpen=false; linkMsg=''; lastSent=''; try{ localStorage.setItem(LINK_KEY,JSON.stringify({code})); }catch(e){}
+    renderLink(); render(); buddyPoll();
+  }else if(act==='unlink'){
+    if(canSync()) fetch('/api/buddy',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:link,who:ME_ID,clear:true})}).catch(()=>{});
+    link=''; buddyNow=null; lastSent=''; linkMsg=''; try{ localStorage.removeItem(LINK_KEY); }catch(e){}
+    renderLink(); renderBuddy();
+  }
+});
+$('#link').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='linkCode'){ e.preventDefault(); $('#link [data-act=save]').click(); } });
+
 /* ---------- rendering ---------- */
 function renderTabs(days){
   const nowTab=defaultTab();
@@ -1391,7 +1458,7 @@ function renderTop(sim){
 function render(opts={}){
   const days=flatDays(st), warn=warnings(days,st), sim=simulate(days,st,TODAY);
   const fk=document.activeElement&&document.activeElement.dataset?{k:document.activeElement.dataset.key,sw:document.activeElement.classList&&document.activeElement.classList.contains('swap-btn')?document.activeElement.dataset.i:undefined,fx:document.activeElement.dataset.fx,fxo:!!(document.activeElement.classList&&document.activeElement.classList.contains('flexsel-other')),tab:document.activeElement.dataset.tab}:{};
-  renderTabs(days); renderWeek(days,warn); renderTop(sim); syncZoo(sim);
+  renderTabs(days); renderWeek(days,warn); renderTop(sim); syncZoo(sim); buddyPublish(days); renderBuddy(days);
   if(fk.k) $(`.chk[data-key="${fk.k}"]`)?.focus();
   else if(fk.sw!==undefined){const b=$(`.swap-btn[data-i="${fk.sw}"]`); (b&&!b.disabled?b:$('.swap-btn.active'))?.focus();}
   else if(fk.fx) $(`.${fk.fxo?'flexsel-other':'flexsel-input'}[data-fx="${fk.fx}"]`)?.focus();
@@ -1456,9 +1523,9 @@ function refreshDay(){
   if(tab===was){ tab=defaultTab(); st.tab=tab; }     // was on "this week": follow the calendar
   swapFrom=null; render();                           // render() re-checks yesterday's workout and plays any kill animation
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDay();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ refreshDay(); buddyPoll(); }});
 window.addEventListener('focus',refreshDay); window.addEventListener('pageshow',refreshDay);
-setInterval(refreshDay,30000);
+setInterval(refreshDay,30000); setInterval(()=>{ if(!document.hidden) buddyPoll(); },60000); renderLink(); buddyPoll();
 
 render();
 })();
