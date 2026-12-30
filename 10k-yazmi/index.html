@@ -475,7 +475,7 @@
     background:var(--accent-100);
     box-shadow:0 0 0 1px var(--accent-300);
   }
-  .day-row.R{opacity:0.6}
+  .day-row.restnow{opacity:0.6}
   .day-date{flex:0 0 38px;padding-top:2px;text-align:left}
   .day-date .dow{
     font-family:var(--font-heading);
@@ -802,18 +802,23 @@ const TWO_RUN_WEEKS=[2,4,6];
 const TWO_RUN_ORDER=['GC','GA','R','H','GB','L','F'];
 const FLEX_NORMAL=['gym','dancing','yoga','pilates','fighting','other'];
 const FLEX_EASY=['gym','yoga','pilates','other'];        // Week 12 and race week: nothing with sparring or contact
-const FLEX_NAME={gym:'Gym',dancing:'Dancing',yoga:'Yoga',pilates:'Pilates',fighting:'Fighting',other:'Other'};
+const FLEX_NAME={gym:'Gym',dancing:'Dancing',yoga:'Yoga',pilates:'Pilates',fighting:'Fighting',other:'Other',rest:'Rest',run:'Run'};
+// A rest day starts as Rest and can be switched to any of these. Week 12 and race week stay gentle.
+const REST_NORMAL=['rest','gym','run','dancing','yoga','pilates','fighting','other'];
+const REST_EASY=['rest','gym','yoga','pilates','other'];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isRun=sid=>sid==='E'||sid==='H'||sid==='L'||sid==='S'||sid==='RACE';
 const run=(title,min,detail)=>({kind:'run',title,min,detail});
-const rest=()=>({kind:'rest',title:'Rest day',detail:''});
+const rest=easy=>({kind:'flex',rest:true,title:'Rest day',def:'rest',easy:!!easy,gymNote:'',opts:easy?REST_EASY:REST_NORMAL});
 const opt=()=>({kind:'opt',title:'Optional day',detail:'Rest, or easy gym with no leg work. Tick only if you go.'});
 // Every non-run, non-rest day is a flex day. `def` is what it starts as (gym), `easy` limits the choices, `gymNote` is shown when it is gym.
 const flexDay=(def,easy,gymNote)=>({kind:'flex',title:'Flex day',def,easy:!!easy,gymNote:gymNote||'',opts:easy?FLEX_EASY:FLEX_NORMAL});
 const flexChoice=(s,st,key)=>{ const c=(st.flex||{})[key]; return s.opts.includes(c)?c:(s.def||''); };
-const flexTitle=(s,st,key)=>{ const c=flexChoice(s,st,key); if(c==='other') return String((st.fnote||{})[key]||'').trim()||'Other'; return c?FLEX_NAME[c]:'Flex day'; };
+const flexTitle=(s,st,key)=>{ const c=flexChoice(s,st,key); if(c==='rest') return 'Rest day'; if(c==='other') return String((st.fnote||{})[key]||'').trim()||'Other'; return c?FLEX_NAME[c]:'Flex day'; };
 const flexDetail=(s,st,key)=>{ const c=flexChoice(s,st,key);
   if(c==='gym') return s.gymNote;
+  if(c==='rest') return '';
+  if(c==='run') return 'Easy';
   if(!c) return s.easy?'Gym, yoga or pilates. No sparring.':'Pick one';
   return s.easy?'Keep it easy. No sparring.':''; };
 const titleOf=(d,st)=>d.s.kind==='flex'?flexTitle(d.s,st,d.key):d.s.title;
@@ -829,7 +834,7 @@ function buildWeeks(){
              L:run('Long run',lMin,lText),
              GA:flexDay('gym',n>=12,taper),
              GB:flexDay('gym',n>=12,taper),
-             F:flexDay('gym',n>=12,taper),R:rest()};
+             F:flexDay('gym',n>=12,taper),R:rest(n>=12)};
     if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,'Easy');
     W.push({id:String(n),tab:'Wk '+n,title:'Week '+n,phase,fixed:false,two,cut:n===4||n===8,start:addDays('2027-01-04',7*(n-1)),order:null,
       def:two?TWO_RUN_ORDER:null,S});
@@ -837,7 +842,7 @@ function buildWeeks(){
   W.push({id:'13',tab:'Wk 13',title:'Race week',phase:'Race',fixed:true,cut:false,start:'2027-03-29',order:['E','GL','R','O','S','RACE'],
     S:{E:run('Easy run',20,'Easy'),
        GL:flexDay('gym',true,'Easy. No leg work'),
-       R:rest(),
+       R:rest(true),
        O:opt(),
        S:run('Shakeout',15,'15 min easy, 3 strides. Find your QR code, check your corral, pack for the ferry.'),
        RACE:{kind:'race',title:'Race day',detail:'Ferry 7:00 or 7:30 AM. Start 9:00 AM. About 1:15 at 12:00 per mile.'}}});
@@ -871,7 +876,7 @@ function warnings(days,st){
   const add=(d,t)=>{ if(d.wk.fixed) return false; (w[d.date]=w[d.date]||[]).push(t); return true; };
   for(let i=0;i<days.length-1;i++){
     const a=days[i], b=days[i+1];
-    if(isRun(a.sid)&&isRun(b.sid)){
+    if(runDay(a,st)&&runDay(b,st)){
       if(!add(b,'Back-to-back runs with '+dowOf(a.date))) add(a,'Back-to-back runs with '+dowOf(b.date));
     }
     const nextHard=b.sid==='H'?'harder run':(b.sid==='L'?'long run':null);
@@ -879,13 +884,19 @@ function warnings(days,st){
       if(a.s.kind==='flex'){ const f=flexChoice(a.s,st,a.key); if(f==='fighting'||f==='dancing') add(a,FLEX_NAME[f]+' the day before your '+nextHard+'. Switch it or move it.'); }
     }
   }
+  for(const wk of WEEKS){      // a rest day switched to a workout leaves a full week with no day off
+    const ds=days.filter(d=>d.wk===wk); if(wk.fixed||ds.length<7||ds.some(d=>isRestNow(d,st))) continue;
+    const r=ds.find(d=>d.s.rest); if(r) add(r,'No rest day this week.');
+  }
   return w;
 }
 // Chronological boxes (rest days skipped). 5 checked in a row = new animal.
 // Any workout dated before today (yesterday or earlier) that is still unchecked = one animal leaves.
-const counts=d=>d.sid!=='R'&&d.sid!=='O';      // rest and the optional day carry no obligation
+const isRestNow=(d,st)=>!!d.s.rest&&flexChoice(d.s,st,d.key)==='rest';
+const runDay=(d,st)=>isRun(d.sid)||(!!d.s.rest&&flexChoice(d.s,st,d.key)==='run');
+const counts=(d,st)=>d.sid!=='O'&&!isRestNow(d,st);      // a rest day and the optional day carry no obligation; a rest day switched to a workout does
 function simulate(days,st,today){
-  const boxes=days.filter(counts);
+  const boxes=days.filter(d=>counts(d,st));
   const alive=[{id:'a0',n:0}], dead=[];
   let born=1,run=0,miss=0,pend=false,runNow=0,missNow=0;
   for(const b of boxes){
@@ -1300,7 +1311,7 @@ async function runDemo(){
 function renderTabs(days){
   const nowTab=defaultTab();
   $('#tabs').innerHTML=WEEKS.map(wk=>{
-    const bx=days.filter(d=>d.wk===wk&&counts(d)); const dn=bx.filter(d=>st.checks[d.key]).length;
+    const bx=days.filter(d=>d.wk===wk&&counts(d,st)); const dn=bx.filter(d=>st.checks[d.key]).length;
     const sel=wk.id===tab;
     return `<button class="tab${dn===bx.length?' full':''}${wk.id===nowTab?' now':''}" role="tab" aria-selected="${sel}" aria-label="${wk.title}, ${dn} of ${bx.length} done" title="${dn} of ${bx.length} done" data-tab="${wk.id}"><span class="t1">${wk.tab}</span><span class="t2">${pretty(wk.start)}</span><span class="tbar"><i style="width:${Math.round(dn/bx.length*100)}%"></i></span></button>`;
   }).join('');
@@ -1319,8 +1330,8 @@ function renderWeek(days,warn){
   const swapping=swapFrom!==null;
   const srcTitle=swapping?esc(titleOf(ds[swapFrom],st)):'';
   const rows=ds.map((d,idx)=>{
-    const s=d.s; const title=esc(titleOf(d,st)); const detail=s.kind==='flex'?flexDetail(s,st,d.key):s.detail; const checkable=d.sid!=='R'; const done=!!st.checks[d.key];
-    const past=d.date<TODAY, isToday=d.date===TODAY, missed=past&&!done&&checkable&&counts(d)&&d.date>=(st.since||'');
+    const s=d.s; const title=esc(titleOf(d,st)); const detail=s.kind==='flex'?flexDetail(s,st,d.key):s.detail; const restNow=isRestNow(d,st); const checkable=!restNow; const done=!!st.checks[d.key];
+    const past=d.date<TODAY, isToday=d.date===TODAY, missed=past&&!done&&checkable&&counts(d,st)&&d.date>=(st.since||'');
     const movable=!wk.fixed&&d.date>=TODAY;
     const isSource=swapping&&idx===swapFrom, isTarget=swapping&&!isSource&&movable;
     let flexHTML='';
@@ -1340,9 +1351,9 @@ function renderWeek(days,warn){
       else if(isTarget) mvs=`<button class="swap-btn target" data-i="${idx}" aria-label="Swap ${srcTitle} with ${title} on ${dowOf(d.date)}">${SWAP_ICON}<span class="swap-label">Swap here</span></button>`;
       else mvs=`<button class="swap-btn" data-i="${idx}" aria-label="Swap ${title} with another day"${movable&&!swapping?'':' disabled'}>${SWAP_ICON}<span class="swap-label">Swap</span></button>`;
     }
-    return `<li class="day-row ${d.sid}${done?' done':''}${missed?' missed':''}${isToday?' today':''}${isSource?' source':''}${isTarget?' target':''}">
+    return `<li class="day-row ${d.sid}${restNow?' restnow':''}${done?' done':''}${missed?' missed':''}${isToday?' today':''}${isSource?' source':''}${isTarget?' target':''}">
       <div class="day-date"><div class="dow">${dowOf(d.date)}</div><div class="dnum">${+d.date.slice(8)}</div><div class="dmon">${MONTHS[+d.date.slice(5,7)-1]}</div></div>
-      <div class="day-main"><div class="day-kicker">${KICK[s.kind]}</div>
+      <div class="day-main"><div class="day-kicker">${restNow?KICK.rest:KICK[s.kind]}</div>
         <h3 class="day-title"><span class="tt">${title}</span>${s.min?`<span class="dur">${s.min} min</span>`:''}${isToday?'<span class="tag today">Today</span>':''}${missed?'<span class="tag missed">Missed</span>':''}</h3>
         ${detail?`<p class="day-detail${pattern}">${detail}</p>`:''}${noteHTML}${flexHTML}${ws}</div>
       <div class="day-actions">${mvs}${act}</div>
