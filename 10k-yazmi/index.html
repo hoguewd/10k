@@ -805,6 +805,9 @@ const PLAN=[
  [12,'Taper',35,'10 min easy · 4 × 2 min at 10K effort (2 min easy between) · 8 min easy',32,'Easy',65]
 ];
 const DEFAULT_ORDER=['E','GA','R','H','GB','L','F'];
+// Weeks with no running for this person (gym only). 'k' is the kickoff weekend. Each run slot becomes a gym day.
+const NORUN_WEEKS=["k", "1"];
+const NORUN_ORDER=['GC','GA','R','GD','GB','GE','F'];
 // Weeks 1-7 alternate three runs and two. In a two-run week the easy run drops out and its day becomes another flex day (gym).
 const TWO_RUN_WEEKS=[2,4,6];
 const TWO_RUN_ORDER=['GC','GA','R','H','GB','L','F'];
@@ -814,10 +817,11 @@ const FLEX_NAME={gym:'Gym',dancing:'Dancing',yoga:'Yoga',pilates:'Pilates',fight
 // A rest day starts as Rest and can be switched to any of these. Week 12 and race week stay gentle.
 const REST_NORMAL=['rest','gym','run','dancing','yoga','pilates','fighting','other'];
 const REST_EASY=['rest','gym','yoga','pilates','other'];
+const REST_NORUN=['rest','gym','dancing','yoga','pilates','fighting','other'];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isRun=sid=>sid==='E'||sid==='H'||sid==='L'||sid==='S'||sid==='RACE';
 const run=(title,min,detail)=>({kind:'run',title,min,detail});
-const rest=easy=>({kind:'flex',rest:true,title:'Rest day',def:'rest',easy:!!easy,gymNote:'',opts:easy?REST_EASY:REST_NORMAL});
+const rest=(easy,norun)=>({kind:'flex',rest:true,title:'Rest day',def:'rest',easy:!!easy,gymNote:'',opts:easy?REST_EASY:(norun?REST_NORUN:REST_NORMAL)});
 const opt=()=>({kind:'opt',title:'Optional day',detail:'Rest, or easy gym with no leg work. Tick only if you go.'});
 // Every non-run, non-rest day is a flex day. `def` is what it starts as (gym), `easy` limits the choices, `gymNote` is shown when it is gym.
 const flexDay=(def,easy,gymNote)=>({kind:'flex',title:'Flex day',def,easy:!!easy,gymNote:gymNote||'',opts:easy?FLEX_EASY:FLEX_NORMAL});
@@ -833,8 +837,10 @@ const titleOf=(d,st)=>d.s.kind==='flex'?flexTitle(d.s,st,d.key):d.s.title;
 
 function buildWeeks(){
   const W=[];
-  W.push({id:'k',tab:'Kickoff',title:'Kickoff weekend',phase:'Kickoff',fixed:false,cut:false,start:'2027-01-01',order:null,def:['E','GA','R'],
-    S:{E:run('Easy run',30,'Easy'),GA:flexDay('gym',false),R:rest()}});
+  const k0=NORUN_WEEKS.includes('k');
+  W.push({id:'k',tab:'Kickoff',title:'Kickoff weekend',phase:'Kickoff',fixed:false,cut:false,start:'2027-01-01',order:null,
+    def:k0?['GC','GA','R']:['E','GA','R'],
+    S:k0?{GC:flexDay('gym',false),GA:flexDay('gym',false),R:rest(false,true)}:{E:run('Easy run',30,'Easy'),GA:flexDay('gym',false),R:rest()}});
   for(const [n,phase,eMin,hText,hMin,lText,lMin] of PLAN){
     const taper=n===12?'2 sets, nothing close to failure':'';   // shown when a flex day is gym
     const two=TWO_RUN_WEEKS.includes(n);
@@ -843,9 +849,11 @@ function buildWeeks(){
              GA:flexDay('gym',n>=12,taper),
              GB:flexDay('gym',n>=12,taper),
              F:flexDay('gym',n>=12,taper),R:rest(n>=12)};
-    if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,'Easy');
-    W.push({id:String(n),tab:'Wk '+n,title:'Week '+n,phase,fixed:false,two,cut:n===4||n===8,start:addDays('2027-01-04',7*(n-1)),order:null,
-      def:two?TWO_RUN_ORDER:null,S});
+    const nr=NORUN_WEEKS.includes(String(n));
+    if(nr){ delete S.H; delete S.L; S.GC=flexDay('gym',false,''); S.GD=flexDay('gym',false,''); S.GE=flexDay('gym',false,''); S.R=rest(false,true); }
+    else if(two) S.GC=flexDay('gym',n>=12,taper); else S.E=run('Easy run',eMin,'Easy');
+    W.push({id:String(n),tab:'Wk '+n,title:'Week '+n,phase,fixed:false,two,norun:nr,cut:n===4||n===8,start:addDays('2027-01-04',7*(n-1)),order:null,
+      def:nr?NORUN_ORDER:(two?TWO_RUN_ORDER:null),S});
   }
   W.push({id:'13',tab:'Wk 13',title:'Race week',phase:'Race',fixed:true,cut:false,start:'2027-03-29',order:['E','GL','R','O','S','RACE'],
     S:{E:run('Easy run',20,'Easy'),
@@ -1425,7 +1433,7 @@ function renderWeek(days,warn){
   const hintHTML=swapping
     ?`<p class="swap-hint live" role="status">Swapping <b>${srcTitle}</b>. Tap <b>Swap here</b> on another day, or Cancel.</p>`
     :`<p class="swap-hint">${hint}</p>`;
-  $('#week').innerHTML=`<div class="section-head"><h2>${wk.title}</h2><div class="week-phase">${wk.phase}${wk.cut?' &middot; Cutback':''}</div></div><p class="week-range">${pretty(wk.start)} &ndash; ${pretty(last)} &middot; ${mins} min running (${miles(mins)} mi)${wk.two?' &middot; <span style="white-space:nowrap">2 runs</span>':''}</p>${hintHTML}<ul class="day-list">${rows}</ul>${weekNav(wk)}`;
+  $('#week').innerHTML=`<div class="section-head"><h2>${wk.title}</h2><div class="week-phase">${wk.phase}${wk.cut?' &middot; Cutback':''}</div></div><p class="week-range">${pretty(wk.start)} &ndash; ${pretty(last)} &middot; ${mins?`${mins} min running (${miles(mins)} mi)`:'Gym only, no running'}${wk.two?' &middot; <span style="white-space:nowrap">2 runs</span>':''}</p>${hintHTML}<ul class="day-list">${rows}</ul>${weekNav(wk)}`;
 }
 function weekNav(wk){
   const i=WEEKS.indexOf(wk), pv=WEEKS[i-1], nx=WEEKS[i+1];
