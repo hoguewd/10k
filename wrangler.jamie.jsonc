@@ -1,0 +1,13 @@
+{
+  "name": "jamie10k",
+  "main": "worker/buddy.js",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./10k-jamie",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "BUDDY", "id": "f66f7b6484f74b5db33c7e8efa023490" }
+  ]
+}

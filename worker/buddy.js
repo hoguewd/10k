@@ -1,5 +1,5 @@
-// Cloudflare Pages Function: lets Jamie's and Yazmi's trackers see whether the other's run is done.
-// Needs one KV namespace bound to this project as BUDDY.
+// Cloudflare Worker (with static assets): lets Jamie's and Yazmi's trackers see whether the other's run is done.
+// Serves /api/buddy; everything else falls through to the site's files. Needs one KV namespace bound as BUDDY.
 // Each record is stored under a hash of the shared code, so only someone who knows the code can read or write it.
 // A record holds only: the date, and whether that day's run is none / pending / done.
 const NAMES=['jamie','yazmi'];
@@ -11,7 +11,7 @@ async function slot(code,who){
   const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gi10k-buddy:'+code));
   return 'p:'+[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40)+':'+who;
 }
-export async function onRequest({request,env}){
+async function buddy(request,env){
   if(!env.BUDDY) return reply({error:'not-set-up'},501);
   if(request.method==='POST'){
     let b; try{ b=await request.json(); }catch(e){ return reply({error:'bad-json'},400); }
@@ -30,3 +30,10 @@ export async function onRequest({request,env}){
   }
   return reply({error:'method'},405);
 }
+
+export default {
+  async fetch(request,env){
+    if(new URL(request.url).pathname==='/api/buddy') return buddy(request,env);
+    return env.ASSETS?env.ASSETS.fetch(request):new Response('Not found',{status:404});
+  }
+};
